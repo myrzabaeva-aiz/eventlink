@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f5">
+  <meta name="description" content="EventLink — a place for meaningful connections, events, and a community that stays with you.">
+  <title>EventLink — Where connections begin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-symbols" aria-hidden="true" focusable="false">
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8z"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3Z"/><path d="M16.5 5.5a3 3 0 0 1 0 5.7M17 14a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-4-.9L3 20l1.4-5a9 9 0 0 1-.9-3.5 8.5 8.5 0 0 1 16.5 0Z"/><path d="M8 11h8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M13 16V7M18 16v-9"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M5 19 19 5M9 5h10v10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4V7ZM12 7v11" stroke-dasharray="3 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14 7l5 5-5 5M19 12H9"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 2h4l.7 2.4a8.2 8.2 0 0 1 2 1.2l2.4-.7 2 3.5-1.8 1.8a8.2 8.2 0 0 1 0 2.4l1.8 1.8-2 3.5-2.4-.7a8.2 8.2 0 0 1-2 1.2L14 22h-4l-.7-2.4a8.2 8.2 0 0 1-2-1.2l-2.4.7-2-3.5 1.8-1.8a8.2 8.2 0 0 1 0-2.4L2.9 9.6l2-3.5 2.4.7a8.2 8.2 0 0 1 2-1.2L10 2Z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-4 4-4 14 0 18M12 3c4 4 4 14 0 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.5 8.8c0 4.1-8.5 10.4-8.5 10.4S3.5 12.9 3.5 8.8a4.8 4.8 0 0 1 8.5-3 4.8 4.8 0 0 1 8.5 3Z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-9 18-2.8-7.2L2 11l19-8ZM9.2 13.8 21 3"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M20 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3 6 6.7 1-4.9 4.8L18 21l-6-3.2L6 21l1.2-7.2L2.3 9l6.7-1L12 2Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a8 8 0 0 1 13-2l2 5M4 12l2 5a8 8 0 0 0 13-2"/></symbol>
+  </svg>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span class="brand-name">event<span>link</span><span class="brand-dot">.</span></span></div>
+      <div class="side-caption">YOUR SPACE TO CONNECT</div>
+      <nav class="side-nav" aria-label="Primary navigation">
+        <div class="nav-group-label">EXPLORE</div>
+        <button class="nav-item active" data-route="discover"><svg><use href="#i-compass"/></svg><span>Discover</span></button>
+        <button class="nav-item" data-route="my-events"><svg><use href="#i-calendar"/></svg><span>My events & tickets</span></button>
+        <div class="nav-group-label secondary-nav">YOUR NETWORK</div>
+        <button class="nav-item" data-route="connections"><svg><use href="#i-users"/></svg><span>Connections</span></button>
+        <button class="nav-item" data-route="inbox"><svg><use href="#i-message"/></svg><span>Messages</span></button>
+        <button class="nav-item" data-route="reports"><svg><use href="#i-chart"/></svg><span>Organizer reports</span></button>
+        <div class="nav-group-label secondary-nav">ACCOUNT</div>
+        <button class="nav-item" data-route="profile"><svg><use href="#i-user"/></svg><span>My profile</span></button>
+      </nav>
+      <div class="side-bottom">
+        <div class="sidebar-feature"><div class="feature-orbit"><svg><use href="#i-sparkle"/></svg></div><strong>Meet the people who move you.</strong><p>Your next collaboration might be one hello away.</p><button data-action="create-event">Host an event <span>↗</span></button></div>
+        <div class="db-status"><i></i> Connected to PostgreSQL <span>● Live</span></div>
+        <button class="side-account" data-route="profile"><span class="avatar" id="side-avatar">EL</span><span class="side-account-copy"><b id="side-name">EventLink member</b><small>View your profile</small></span><svg><use href="#i-chevron"/></svg></button>
+      </div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button class="mobile-menu icon-button" data-action="toggle-menu" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button><span class="breadcrumb-brand">EVENTLINK</span><span class="bread-sep">/</span><span id="breadcrumb">Discover</span></div>
+        <div class="top-actions"><span class="live-pill"><i></i> LIVE DATABASE</span><button class="button button-dark create-button" data-action="create-event"><svg><use href="#i-plus"/></svg><span>Create event</span></button><button class="top-avatar" data-route="profile" aria-label="My profile" id="top-avatar">EL</button></div>
+      </header>
+      <main id="content" class="content"><div class="loading-view"><span class="loader"></span> Connecting to your community…</div></main>
+    </div>
+  </div>
+  <div id="modal-root"></div><div id="toast-root" aria-live="polite"></div><div id="auth-root"></div>
+</body>
+</html>

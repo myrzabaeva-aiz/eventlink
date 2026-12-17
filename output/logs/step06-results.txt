@@ -1,0 +1,26 @@
+PASS Correct source database connected: eventlink_db
+PASS EventLink relational schema available: 11 tables
+PASS No unexpected table identifiers
+PASS Source data measured: users=89, events=7
+PASS Custom-format database backup created: eventlink_20261217_144942_59787.dump (51,709 bytes)
+PASS Archive catalog readable
+PASS pg_restore completed without SQL errors: eventlink_verify_20261217_144942_59787
+PASS All 11 tables restored: 11 tables
+PASS Primary/foreign/check constraints restored: 104 definitions; equivalent text-array CHECK casts normalized
+PASS Indexes and unique keys restored: 26 indexes
+PASS Data preserved: eventlink.attendance: rows=89, md5=1e076ed75ba768fb45778bba0a5d5314
+PASS Data preserved: eventlink.contacts: rows=8, md5=0a8499d2b848701f3c024f00d3271a52
+PASS Data preserved: eventlink.event_registrations: rows=202, md5=fec7b7862f9e5235c78c245a520543bd
+PASS Data preserved: eventlink.event_reviews: rows=68, md5=7eb784e8acfa0e74f75ba9190b8e0e5c
+PASS Data preserved: eventlink.event_sessions: rows=6, md5=91a653ab7283e43be5281efe1b8c2977
+PASS Data preserved: eventlink.events: rows=7, md5=2c6c21683f557b467aee214e1ac9f889
+PASS Data preserved: eventlink.messages: rows=8, md5=71e7a5d5abe60b838ac3e54e22e4c492
+PASS Data preserved: eventlink.social_accounts: rows=9, md5=45ebe64135f6fb69328bd49d5baa2e98
+PASS Data preserved: eventlink.social_platforms: rows=4, md5=b49a2cf7c2de9fb24363884557f86ccb
+PASS Data preserved: eventlink.tickets: rows=165, md5=965552fbf3131ffb2716b5fb574c1077
+PASS Data preserved: eventlink.users: rows=89, md5=40c13c2f112f421f4c81e6e070a00004
+PASS Client-side CSV exported: 7 event rows
+PASS CSV import round trip matches original events
+PASS Source data still intact
+24/24 checks passed
+Restore database: eventlink_verify_20261217_144942_59787

@@ -1,0 +1,21 @@
+Read-only Step 06 diagnosis
+Source: eventlink_db
+Restored: eventlink_verify_20261217_143834_57011
+
+=== Constraints ===
+source: 104; restored: 104
+DIFFERENT: ('eventlink.contacts', 'contacts_status_check', 'c')
+  definition: source="CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'declined'::character varying])::text[])))" restored="CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('accepted'::character varying)::text, ('declined'::character varying)::text])))"
+DIFFERENT: ('eventlink.event_registrations', 'event_registrations_status_check', 'c')
+  definition: source="CHECK (((status)::text = ANY ((ARRAY['confirmed'::character varying, 'cancelled'::character varying])::text[])))" restored="CHECK (((status)::text = ANY (ARRAY[('confirmed'::character varying)::text, ('cancelled'::character varying)::text])))"
+DIFFERENT: ('eventlink.events', 'events_event_status_check', 'c')
+  definition: source="CHECK (((event_status)::text = ANY ((ARRAY['draft'::character varying, 'published'::character varying, 'cancelled'::character varying, 'completed'::character varying])::text[])))" restored="CHECK (((event_status)::text = ANY (ARRAY[('draft'::character varying)::text, ('published'::character varying)::text, ('cancelled'::character varying)::text, ('completed'::character varying)::text])))"
+DIFFERENT: ('eventlink.social_accounts', 'social_accounts_visibility_check', 'c')
+  definition: source="CHECK (((visibility)::text = ANY ((ARRAY['public'::character varying, 'connections'::character varying, 'private'::character varying])::text[])))" restored="CHECK (((visibility)::text = ANY (ARRAY[('public'::character varying)::text, ('connections'::character varying)::text, ('private'::character varying)::text])))"
+DIFFERENT: ('eventlink.tickets', 'tickets_status_check', 'c')
+  definition: source="CHECK (((status)::text = ANY ((ARRAY['booked'::character varying, 'cancelled'::character varying])::text[])))" restored="CHECK (((status)::text = ANY (ARRAY[('booked'::character varying)::text, ('cancelled'::character varying)::text])))"
+DETAIL: substantive definition differences may exist; inspect items above.
+
+=== Indexes ===
+source: 26; restored: 26
+EXACT MATCH: all constraints/indexes have matching definitions and names.

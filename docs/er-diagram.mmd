@@ -1,0 +1,98 @@
+erDiagram
+    USERS ||--o{ SOCIAL_ACCOUNTS : owns
+    SOCIAL_PLATFORMS ||--o{ SOCIAL_ACCOUNTS : identifies
+    USERS ||--o{ EVENTS : organizes
+    EVENTS ||--o{ EVENT_SESSIONS : contains
+    USERS ||--o{ EVENT_REGISTRATIONS : joins
+    EVENTS ||--o{ EVENT_REGISTRATIONS : receives
+    EVENT_REGISTRATIONS ||--o| TICKETS : books
+    EVENT_REGISTRATIONS ||--o| ATTENDANCE : checks_in
+    EVENT_REGISTRATIONS ||--o| EVENT_REVIEWS : submits
+    USERS ||--o{ CONTACTS : requests
+    USERS ||--o{ CONTACTS : receives
+    USERS ||--o{ MESSAGES : sends
+    USERS ||--o{ MESSAGES : receives
+    USERS ||--o{ ATTENDANCE : checks_in_by
+
+    USERS {
+        bigint user_id PK
+        varchar full_name
+        varchar email "unique ignoring case"
+        text password_hash
+        varchar university
+        text bio
+        timestamptz created_at
+    }
+    SOCIAL_PLATFORMS {
+        smallint platform_id PK
+        varchar platform_name UK
+    }
+    SOCIAL_ACCOUNTS {
+        bigint social_account_id PK
+        bigint user_id FK
+        smallint platform_id FK
+        text profile_url
+        varchar visibility
+    }
+    EVENTS {
+        bigint event_id PK
+        bigint organizer_id FK
+        varchar title
+        text description
+        varchar venue
+        timestamptz starts_at
+        timestamptz ends_at
+        integer capacity
+        numeric ticket_price
+        varchar event_status
+    }
+    EVENT_SESSIONS {
+        bigint session_id PK
+        bigint event_id FK
+        varchar session_title
+        varchar room
+        timestamptz starts_at
+        timestamptz ends_at
+    }
+    EVENT_REGISTRATIONS {
+        bigint registration_id PK
+        bigint user_id FK
+        bigint event_id FK
+        varchar status
+        timestamptz registered_at
+    }
+    TICKETS {
+        bigint ticket_id PK
+        bigint registration_id FK,UK
+        uuid ticket_code UK
+        varchar status
+        timestamptz booked_at
+    }
+    CONTACTS {
+        bigint contact_id PK
+        bigint requester_id FK
+        bigint addressee_id FK
+        varchar status
+        timestamptz requested_at
+    }
+    MESSAGES {
+        bigint message_id PK
+        bigint sender_id FK
+        bigint recipient_id FK
+        text message_body
+        timestamptz sent_at
+        timestamptz read_at
+    }
+    ATTENDANCE {
+        bigint attendance_id PK
+        bigint registration_id FK,UK
+        bigint checked_in_by FK
+        timestamptz checked_in_at
+    }
+    EVENT_REVIEWS {
+        bigint review_id PK
+        bigint registration_id FK,UK
+        smallint rating
+        text review_text
+        timestamptz created_at
+    }

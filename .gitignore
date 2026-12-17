@@ -1,0 +1,35 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.dump
+*.backup
+*.bak
+backups/
+.venv/
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Python environment
+.venv/
+__pycache__/
+*.pyc
+
+# Database backups and temporary files
+/output/backups/
+*.dump
+
+# Previous backup copies of scripts
+scripts/*.before-*.py
+README.before-*.md
+
+# macOS
+.DS_Store

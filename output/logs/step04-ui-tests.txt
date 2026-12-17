@@ -1,0 +1,9 @@
+PASS Frontend served from Flask
+PASS Interactive JavaScript loaded
+PASS Responsive stylesheet loaded
+PASS Connected to PostgreSQL: tables=11
+PASS Event directory fetched from database: 4 events
+PASS Private profile requires sign-in
+PASS My tickets requires sign-in
+
+7/7 checks passed. Read-only HTTP requests; no database records changed.

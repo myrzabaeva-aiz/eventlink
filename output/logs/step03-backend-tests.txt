@@ -1,0 +1,29 @@
+PASS PostgreSQL schema available: tables=11
+PASS Create organizer account
+PASS Create attendee account
+PASS Create second attendee
+PASS Create event through PostgreSQL
+PASS Create session in real database
+PASS Organizer permissions enforced
+PASS Register attendee
+PASS Duplicate registration reuses one record
+PASS Book ticket
+PASS Duplicate ticket is rejected
+PASS Second attendee can register
+PASS Capacity / overbooking rejected: Event is sold out
+PASS Participant directory reads DB
+PASS Messaging without approved contact blocked
+PASS Send contact request
+PASS Accept contact request
+PASS Message saved to PostgreSQL
+PASS Authorized conversation works
+PASS Organizer checks attendee in
+PASS Complete event
+PASS Attendee posts review
+PASS Live SQL aggregation report
+PASS Parameterized search treats injection as text
+PASS Social platforms loaded from DB
+PASS Profiles accessible to authenticated participants
+
+26 live API checks passed.
+Created demonstration event: 6. Data is preserved for pgAdmin screenshots.

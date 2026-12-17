@@ -1,0 +1,36 @@
+EventLink | Step 05 | Security audit (local, nondestructive)
+Only fixed benign inputs were sent; real application writes were not performed.
+
+PASS Real PostgreSQL health endpoint: 11-table database available
+PASS Security response headers
+PASS Private identity requires sign-in: HTTP 401
+PASS Personal tickets require sign-in: HTTP 401
+PASS Contact list requires sign-in: HTTP 401
+PASS Organizer reports require sign-in: HTTP 401
+PASS Private user profile requires sign-in: HTTP 401
+PASS Participant directory requires sign-in: HTTP 401
+PASS CSRF token issued
+PASS Session cookie HttpOnly and SameSite=Lax
+PASS POST without CSRF token rejected: HTTP 403
+PASS POST with invalid CSRF token rejected: HTTP 403
+PASS Login injection fails to bypass authentication: HTTP 401
+PASS Unauthenticated event creation rejected: HTTP 401
+PASS Parameterized event search treats SQL injection as text: normal directory: 7 events; injected search: 0 matches
+PASS Excessively long search input is rejected: HTTP 400
+PASS Local eventlink_db connection verified
+PASS Unsafe string interpolation demonstrates vulnerability in TEMP table: returned 3/3 synthetic records
+PASS Parameterized SQL prevents injection in TEMP table: returned 0/3 synthetic records
+PASS All eight application-table row counts unchanged
+PASS Temporary injection demonstration rolled back
+
+REAL API: ordinary event directory returned 7 events. The test search returned 0 for the literal injection string.
+SYNTHETIC TEMP-TABLE SQL INJECTION DEMONSTRATION:
+A fixed, read-only injected WHERE clause returned 3 synthetic rows.
+The matching parameterized WHERE clause returned 0 synthetic rows.
+No application table, password, or private message was queried by the unsafe statement.
+
+WARNING SESSION_COOKIE_SECURE is off for local HTTP. Enable it behind HTTPS in deployment.
+WARNING The app database role is a PostgreSQL SUPERUSER. Use a restricted application role before deployment.
+WARNING No draft event exists; anonymous draft visibility was not tested.
+
+21/21 checks passed; 3 warning(s).

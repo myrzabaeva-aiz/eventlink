@@ -1,0 +1,103 @@
+;
+; Archive created at 2026-12-17 14:49:42 +06
+;     dbname: eventlink_db
+;     TOC Entries: 92
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.6 (Homebrew)
+;     Dumped by pg_dump version: 18.6 (Homebrew)
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 17362 SCHEMA - eventlink aizirekmyrzabayeva
+256; 1255 17619 FUNCTION eventlink book_ticket(bigint, bigint) aizirekmyrzabayeva
+257; 1255 17620 FUNCTION eventlink cancel_registration(bigint, bigint) aizirekmyrzabayeva
+244; 1255 17618 FUNCTION eventlink register_for_event(bigint, bigint) aizirekmyrzabayeva
+241; 1259 17570 TABLE eventlink attendance aizirekmyrzabayeva
+240; 1259 17569 SEQUENCE eventlink attendance_attendance_id_seq aizirekmyrzabayeva
+237; 1259 17518 TABLE eventlink contacts aizirekmyrzabayeva
+236; 1259 17517 SEQUENCE eventlink contacts_contact_id_seq aizirekmyrzabayeva
+233; 1259 17468 TABLE eventlink event_registrations aizirekmyrzabayeva
+232; 1259 17467 SEQUENCE eventlink event_registrations_registration_id_seq aizirekmyrzabayeva
+243; 1259 17592 TABLE eventlink event_reviews aizirekmyrzabayeva
+242; 1259 17591 SEQUENCE eventlink event_reviews_review_id_seq aizirekmyrzabayeva
+231; 1259 17450 TABLE eventlink event_sessions aizirekmyrzabayeva
+230; 1259 17449 SEQUENCE eventlink event_sessions_session_id_seq aizirekmyrzabayeva
+229; 1259 17420 TABLE eventlink events aizirekmyrzabayeva
+228; 1259 17419 SEQUENCE eventlink events_event_id_seq aizirekmyrzabayeva
+239; 1259 17544 TABLE eventlink messages aizirekmyrzabayeva
+238; 1259 17543 SEQUENCE eventlink messages_message_id_seq aizirekmyrzabayeva
+227; 1259 17392 TABLE eventlink social_accounts aizirekmyrzabayeva
+226; 1259 17391 SEQUENCE eventlink social_accounts_social_account_id_seq aizirekmyrzabayeva
+225; 1259 17382 TABLE eventlink social_platforms aizirekmyrzabayeva
+224; 1259 17381 SEQUENCE eventlink social_platforms_platform_id_seq aizirekmyrzabayeva
+235; 1259 17494 TABLE eventlink tickets aizirekmyrzabayeva
+234; 1259 17493 SEQUENCE eventlink tickets_ticket_id_seq aizirekmyrzabayeva
+223; 1259 17364 TABLE eventlink users aizirekmyrzabayeva
+222; 1259 17363 SEQUENCE eventlink users_user_id_seq aizirekmyrzabayeva
+4009; 0 17570 TABLE DATA eventlink attendance aizirekmyrzabayeva
+4005; 0 17518 TABLE DATA eventlink contacts aizirekmyrzabayeva
+4001; 0 17468 TABLE DATA eventlink event_registrations aizirekmyrzabayeva
+4011; 0 17592 TABLE DATA eventlink event_reviews aizirekmyrzabayeva
+3999; 0 17450 TABLE DATA eventlink event_sessions aizirekmyrzabayeva
+3997; 0 17420 TABLE DATA eventlink events aizirekmyrzabayeva
+4007; 0 17544 TABLE DATA eventlink messages aizirekmyrzabayeva
+3995; 0 17392 TABLE DATA eventlink social_accounts aizirekmyrzabayeva
+3993; 0 17382 TABLE DATA eventlink social_platforms aizirekmyrzabayeva
+4003; 0 17494 TABLE DATA eventlink tickets aizirekmyrzabayeva
+3991; 0 17364 TABLE DATA eventlink users aizirekmyrzabayeva
+4018; 0 0 SEQUENCE SET eventlink attendance_attendance_id_seq aizirekmyrzabayeva
+4019; 0 0 SEQUENCE SET eventlink contacts_contact_id_seq aizirekmyrzabayeva
+4020; 0 0 SEQUENCE SET eventlink event_registrations_registration_id_seq aizirekmyrzabayeva
+4021; 0 0 SEQUENCE SET eventlink event_reviews_review_id_seq aizirekmyrzabayeva
+4022; 0 0 SEQUENCE SET eventlink event_sessions_session_id_seq aizirekmyrzabayeva
+4023; 0 0 SEQUENCE SET eventlink events_event_id_seq aizirekmyrzabayeva
+4024; 0 0 SEQUENCE SET eventlink messages_message_id_seq aizirekmyrzabayeva
+4025; 0 0 SEQUENCE SET eventlink social_accounts_social_account_id_seq aizirekmyrzabayeva
+4026; 0 0 SEQUENCE SET eventlink social_platforms_platform_id_seq aizirekmyrzabayeva
+4027; 0 0 SEQUENCE SET eventlink tickets_ticket_id_seq aizirekmyrzabayeva
+4028; 0 0 SEQUENCE SET eventlink users_user_id_seq aizirekmyrzabayeva
+3822; 2606 17578 CONSTRAINT eventlink attendance attendance_pkey aizirekmyrzabayeva
+3824; 2606 17580 CONSTRAINT eventlink attendance attendance_registration_id_key aizirekmyrzabayeva
+3815; 2606 17531 CONSTRAINT eventlink contacts contacts_pkey aizirekmyrzabayeva
+3804; 2606 17480 CONSTRAINT eventlink event_registrations event_registrations_pkey aizirekmyrzabayeva
+3826; 2606 17604 CONSTRAINT eventlink event_reviews event_reviews_pkey aizirekmyrzabayeva
+3828; 2606 17606 CONSTRAINT eventlink event_reviews event_reviews_registration_id_key aizirekmyrzabayeva
+3801; 2606 17461 CONSTRAINT eventlink event_sessions event_sessions_pkey aizirekmyrzabayeva
+3798; 2606 17443 CONSTRAINT eventlink events events_pkey aizirekmyrzabayeva
+3820; 2606 17558 CONSTRAINT eventlink messages messages_pkey aizirekmyrzabayeva
+3794; 2606 17406 CONSTRAINT eventlink social_accounts social_accounts_pkey aizirekmyrzabayeva
+3789; 2606 17388 CONSTRAINT eventlink social_platforms social_platforms_pkey aizirekmyrzabayeva
+3791; 2606 17390 CONSTRAINT eventlink social_platforms social_platforms_platform_name_key aizirekmyrzabayeva
+3809; 2606 17507 CONSTRAINT eventlink tickets tickets_pkey aizirekmyrzabayeva
+3811; 2606 17509 CONSTRAINT eventlink tickets tickets_registration_id_key aizirekmyrzabayeva
+3813; 2606 17511 CONSTRAINT eventlink tickets tickets_ticket_code_key aizirekmyrzabayeva
+3796; 2606 17408 CONSTRAINT eventlink social_accounts uq_social_account_platform aizirekmyrzabayeva
+3807; 2606 17482 CONSTRAINT eventlink event_registrations uq_user_event_registration aizirekmyrzabayeva
+3787; 2606 17379 CONSTRAINT eventlink users users_pkey aizirekmyrzabayeva
+3799; 1259 17612 INDEX eventlink idx_events_organizer aizirekmyrzabayeva
+3817; 1259 17616 INDEX eventlink idx_messages_inbox aizirekmyrzabayeva
+3818; 1259 17617 INDEX eventlink idx_messages_sender aizirekmyrzabayeva
+3805; 1259 17614 INDEX eventlink idx_registrations_event_status aizirekmyrzabayeva
+3802; 1259 17613 INDEX eventlink idx_sessions_event_time aizirekmyrzabayeva
+3792; 1259 17615 INDEX eventlink idx_social_accounts_user aizirekmyrzabayeva
+3816; 1259 17542 INDEX eventlink uq_contacts_unordered_pair aizirekmyrzabayeva
+3785; 1259 17380 INDEX eventlink uq_users_email_lower aizirekmyrzabayeva
+3840; 2606 17586 FK CONSTRAINT eventlink attendance attendance_checked_in_by_fkey aizirekmyrzabayeva
+3841; 2606 17581 FK CONSTRAINT eventlink attendance attendance_registration_id_fkey aizirekmyrzabayeva
+3836; 2606 17537 FK CONSTRAINT eventlink contacts contacts_addressee_id_fkey aizirekmyrzabayeva
+3837; 2606 17532 FK CONSTRAINT eventlink contacts contacts_requester_id_fkey aizirekmyrzabayeva
+3833; 2606 17488 FK CONSTRAINT eventlink event_registrations event_registrations_event_id_fkey aizirekmyrzabayeva
+3834; 2606 17483 FK CONSTRAINT eventlink event_registrations event_registrations_user_id_fkey aizirekmyrzabayeva
+3842; 2606 17607 FK CONSTRAINT eventlink event_reviews event_reviews_registration_id_fkey aizirekmyrzabayeva
+3832; 2606 17462 FK CONSTRAINT eventlink event_sessions event_sessions_event_id_fkey aizirekmyrzabayeva
+3831; 2606 17444 FK CONSTRAINT eventlink events events_organizer_id_fkey aizirekmyrzabayeva
+3838; 2606 17564 FK CONSTRAINT eventlink messages messages_recipient_id_fkey aizirekmyrzabayeva
+3839; 2606 17559 FK CONSTRAINT eventlink messages messages_sender_id_fkey aizirekmyrzabayeva
+3829; 2606 17414 FK CONSTRAINT eventlink social_accounts social_accounts_platform_id_fkey aizirekmyrzabayeva
+3830; 2606 17409 FK CONSTRAINT eventlink social_accounts social_accounts_user_id_fkey aizirekmyrzabayeva
+3835; 2606 17512 FK CONSTRAINT eventlink tickets tickets_registration_id_fkey aizirekmyrzabayeva

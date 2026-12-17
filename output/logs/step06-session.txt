@@ -1,0 +1,524 @@
+EventLink Step 06 — verified local PostgreSQL backup and restore
+SOURCE DATABASE (never modified by this program): eventlink_db
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT current_database()'
+eventlink_db
+PASS Correct source database connected: eventlink_db
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT table_name FROM information_schema.tables WHERE table_schema='"'"'eventlink'"'"' AND table_type='"'"'BASE TABLE'"'"' ORDER BY table_name'
+attendance
+contacts
+event_registrations
+event_reviews
+event_sessions
+events
+messages
+social_accounts
+social_platforms
+tickets
+users
+PASS EventLink relational schema available: 11 tables
+PASS No unexpected table identifiers
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.attendance AS t'
+89|1e076ed75ba768fb45778bba0a5d5314
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.contacts AS t'
+8|0a8499d2b848701f3c024f00d3271a52
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_registrations AS t'
+202|fec7b7862f9e5235c78c245a520543bd
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_reviews AS t'
+68|7eb784e8acfa0e74f75ba9190b8e0e5c
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_sessions AS t'
+6|91a653ab7283e43be5281efe1b8c2977
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.events AS t'
+7|2c6c21683f557b467aee214e1ac9f889
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.messages AS t'
+8|71e7a5d5abe60b838ac3e54e22e4c492
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_accounts AS t'
+9|45ebe64135f6fb69328bd49d5baa2e98
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_platforms AS t'
+4|b49a2cf7c2de9fb24363884557f86ccb
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.tickets AS t'
+165|965552fbf3131ffb2716b5fb574c1077
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.users AS t'
+89|40c13c2f112f421f4c81e6e070a00004
+PASS Source data measured: users=89, events=7
+$ pg_dump -Fc --no-owner --no-acl --dbname eventlink_db --file /Users/aizirekmyrzabayeva/Downloads/eventlink/output/backups/eventlink_20261217_144942_59787.dump
+PASS Custom-format database backup created: eventlink_20261217_144942_59787.dump (51,709 bytes)
+$ pg_restore --list /Users/aizirekmyrzabayeva/Downloads/eventlink/output/backups/eventlink_20261217_144942_59787.dump
+;
+; Archive created at 2026-12-17 14:49:42 +06
+;     dbname: eventlink_db
+;     TOC Entries: 92
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.6 (Homebrew)
+;     Dumped by pg_dump version: 18.6 (Homebrew)
+;
+;
+; Selected TOC Entries:
+;
+6; 2615 17362 SCHEMA - eventlink aizirekmyrzabayeva
+256; 1255 17619 FUNCTION eventlink book_ticket(bigint, bigint) aizirekmyrzabayeva
+257; 1255 17620 FUNCTION eventlink cancel_registration(bigint, bigint) aizirekmyrzabayeva
+244; 1255 17618 FUNCTION eventlink register_for_event(bigint, bigint) aizirekmyrzabayeva
+241; 1259 17570 TABLE eventlink attendance aizirekmyrzabayeva
+240; 1259 17569 SEQUENCE eventlink attendance_attendance_id_seq aizirekmyrzabayeva
+237; 1259 17518 TABLE eventlink contacts aizirekmyrzabayeva
+236; 1259 17517 SEQUENCE eventlink contacts_contact_id_seq aizirekmyrzabayeva
+233; 1259 17468 TABLE eventlink event_registrations aizirekmyrzabayeva
+232; 1259 17467 SEQUENCE eventlink event_registrations_registration_id_seq aizirekmyrzabayeva
+243; 1259 17592 TABLE eventlink event_reviews aizirekmyrzabayeva
+242; 1259 17591 SEQUENCE eventlink event_reviews_review_id_seq aizirekmyrzabayeva
+231; 1259 17450 TABLE eventlink event_sessions aizirekmyrzabayeva
+230; 1259 17449 SEQUENCE eventlink event_sessions_session_id_seq aizirekmyrzabayeva
+229; 1259 17420 TABLE eventlink events aizirekmyrzabayeva
+228; 1259 17419 SEQUENCE eventlink events_event_id_seq aizirekmyrzabayeva
+239; 1259 17544 TABLE eventlink messages aizirekmyrzabayeva
+238; 1259 17543 SEQUENCE eventlink messages_message_id_seq aizirekmyrzabayeva
+227; 1259 17392 TABLE eventlink social_accounts aizirekmyrzabayeva
+226; 1259 17391 SEQUENCE eventlink social_accounts_social_account_id_seq aizirekmyrzabayeva
+225; 1259 17382 TABLE eventlink social_platforms aizirekmyrzabayeva
+224; 1259 17381 SEQUENCE eventlink social_platforms_platform_id_seq aizirekmyrzabayeva
+235; 1259 17494 TABLE eventlink tickets aizirekmyrzabayeva
+234; 1259 17493 SEQUENCE eventlink tickets_ticket_id_seq aizirekmyrzabayeva
+223; 1259 17364 TABLE eventlink users aizirekmyrzabayeva
+222; 1259 17363 SEQUENCE eventlink users_user_id_seq aizirekmyrzabayeva
+4009; 0 17570 TABLE DATA eventlink attendance aizirekmyrzabayeva
+4005; 0 17518 TABLE DATA eventlink contacts aizirekmyrzabayeva
+4001; 0 17468 TABLE DATA eventlink event_registrations aizirekmyrzabayeva
+4011; 0 17592 TABLE DATA eventlink event_reviews aizirekmyrzabayeva
+3999; 0 17450 TABLE DATA eventlink event_sessions aizirekmyrzabayeva
+3997; 0 17420 TABLE DATA eventlink events aizirekmyrzabayeva
+4007; 0 17544 TABLE DATA eventlink messages aizirekmyrzabayeva
+3995; 0 17392 TABLE DATA eventlink social_accounts aizirekmyrzabayeva
+3993; 0 17382 TABLE DATA eventlink social_platforms aizirekmyrzabayeva
+4003; 0 17494 TABLE DATA eventlink tickets aizirekmyrzabayeva
+3991; 0 17364 TABLE DATA eventlink users aizirekmyrzabayeva
+4018; 0 0 SEQUENCE SET eventlink attendance_attendance_id_seq aizirekmyrzabayeva
+4019; 0 0 SEQUENCE SET eventlink contacts_contact_id_seq aizirekmyrzabayeva
+4020; 0 0 SEQUENCE SET eventlink event_registrations_registration_id_seq aizirekmyrzabayeva
+4021; 0 0 SEQUENCE SET eventlink event_reviews_review_id_seq aizirekmyrzabayeva
+4022; 0 0 SEQUENCE SET eventlink event_sessions_session_id_seq aizirekmyrzabayeva
+4023; 0 0 SEQUENCE SET eventlink events_event_id_seq aizirekmyrzabayeva
+4024; 0 0 SEQUENCE SET eventlink messages_message_id_seq aizirekmyrzabayeva
+4025; 0 0 SEQUENCE SET eventlink social_accounts_social_account_id_seq aizirekmyrzabayeva
+4026; 0 0 SEQUENCE SET eventlink social_platforms_platform_id_seq aizirekmyrzabayeva
+4027; 0 0 SEQUENCE SET eventlink tickets_ticket_id_seq aizirekmyrzabayeva
+4028; 0 0 SEQUENCE SET eventlink users_user_id_seq aizirekmyrzabayeva
+3822; 2606 17578 CONSTRAINT eventlink attendance attendance_pkey aizirekmyrzabayeva
+3824; 2606 17580 CONSTRAINT eventlink attendance attendance_registration_id_key aizirekmyrzabayeva
+3815; 2606 17531 CONSTRAINT eventlink contacts contacts_pkey aizirekmyrzabayeva
+3804; 2606 17480 CONSTRAINT eventlink event_registrations event_registrations_pkey aizirekmyrzabayeva
+3826; 2606 17604 CONSTRAINT eventlink event_reviews event_reviews_pkey aizirekmyrzabayeva
+3828; 2606 17606 CONSTRAINT eventlink event_reviews event_reviews_registration_id_key aizirekmyrzabayeva
+3801; 2606 17461 CONSTRAINT eventlink event_sessions event_sessions_pkey aizirekmyrzabayeva
+3798; 2606 17443 CONSTRAINT eventlink events events_pkey aizirekmyrzabayeva
+3820; 2606 17558 CONSTRAINT eventlink messages messages_pkey aizirekmyrzabayeva
+3794; 2606 17406 CONSTRAINT eventlink social_accounts social_accounts_pkey aizirekmyrzabayeva
+3789; 2606 17388 CONSTRAINT eventlink social_platforms social_platforms_pkey aizirekmyrzabayeva
+3791; 2606 17390 CONSTRAINT eventlink social_platforms social_platforms_platform_name_key aizirekmyrzabayeva
+3809; 2606 17507 CONSTRAINT eventlink tickets tickets_pkey aizirekmyrzabayeva
+3811; 2606 17509 CONSTRAINT eventlink tickets tickets_registration_id_key aizirekmyrzabayeva
+3813; 2606 17511 CONSTRAINT eventlink tickets tickets_ticket_code_key aizirekmyrzabayeva
+3796; 2606 17408 CONSTRAINT eventlink social_accounts uq_social_account_platform aizirekmyrzabayeva
+3807; 2606 17482 CONSTRAINT eventlink event_registrations uq_user_event_registration aizirekmyrzabayeva
+3787; 2606 17379 CONSTRAINT eventlink users users_pkey aizirekmyrzabayeva
+3799; 1259 17612 INDEX eventlink idx_events_organizer aizirekmyrzabayeva
+3817; 1259 17616 INDEX eventlink idx_messages_inbox aizirekmyrzabayeva
+3818; 1259 17617 INDEX eventlink idx_messages_sender aizirekmyrzabayeva
+3805; 1259 17614 INDEX eventlink idx_registrations_event_status aizirekmyrzabayeva
+3802; 1259 17613 INDEX eventlink idx_sessions_event_time aizirekmyrzabayeva
+3792; 1259 17615 INDEX eventlink idx_social_accounts_user aizirekmyrzabayeva
+3816; 1259 17542 INDEX eventlink uq_contacts_unordered_pair aizirekmyrzabayeva
+3785; 1259 17380 INDEX eventlink uq_users_email_lower aizirekmyrzabayeva
+3840; 2606 17586 FK CONSTRAINT eventlink attendance attendance_checked_in_by_fkey aizirekmyrzabayeva
+3841; 2606 17581 FK CONSTRAINT eventlink attendance attendance_registration_id_fkey aizirekmyrzabayeva
+3836; 2606 17537 FK CONSTRAINT eventlink contacts contacts_addressee_id_fkey aizirekmyrzabayeva
+3837; 2606 17532 FK CONSTRAINT eventlink contacts contacts_requester_id_fkey aizirekmyrzabayeva
+3833; 2606 17488 FK CONSTRAINT eventlink event_registrations event_registrations_event_id_fkey aizirekmyrzabayeva
+3834; 2606 17483 FK CONSTRAINT eventlink event_registrations event_registrations_user_id_fkey aizirekmyrzabayeva
+3842; 2606 17607 FK CONSTRAINT eventlink event_reviews event_reviews_registration_id_fkey aizirekmyrzabayeva
+3832; 2606 17462 FK CONSTRAINT eventlink event_sessions event_sessions_event_id_fkey aizirekmyrzabayeva
+3831; 2606 17444 FK CONSTRAINT eventlink events events_organizer_id_fkey aizirekmyrzabayeva
+3838; 2606 17564 FK CONSTRAINT eventlink messages messages_recipient_id_fkey aizirekmyrzabayeva
+3839; 2606 17559 FK CONSTRAINT eventlink messages messages_sender_id_fkey aizirekmyrzabayeva
+3829; 2606 17414 FK CONSTRAINT eventlink social_accounts social_accounts_platform_id_fkey aizirekmyrzabayeva
+3830; 2606 17409 FK CONSTRAINT eventlink social_accounts social_accounts_user_id_fkey aizirekmyrzabayeva
+3835; 2606 17512 FK CONSTRAINT eventlink tickets tickets_registration_id_fkey aizirekmyrzabayeva
+PASS Archive catalog readable
+$ createdb -T template0 eventlink_verify_20261217_144942_59787
+RESTORE DATABASE (created for inspection): eventlink_verify_20261217_144942_59787
+$ pg_restore --no-owner --no-acl --exit-on-error --dbname eventlink_verify_20261217_144942_59787 /Users/aizirekmyrzabayeva/Downloads/eventlink/output/backups/eventlink_20261217_144942_59787.dump
+PASS pg_restore completed without SQL errors: eventlink_verify_20261217_144942_59787
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT table_name FROM information_schema.tables WHERE table_schema='"'"'eventlink'"'"' AND table_type='"'"'BASE TABLE'"'"' ORDER BY table_name'
+attendance
+contacts
+event_registrations
+event_reviews
+event_sessions
+events
+messages
+social_accounts
+social_platforms
+tickets
+users
+PASS All 11 tables restored: 11 tables
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT c.conrelid::regclass::text || '"'"'|'"'"' || c.conname || '"'"'|'"'"' || c.contype::text || '"'"'|'"'"' || pg_get_constraintdef(c.oid) FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE n.nspname='"'"'eventlink'"'"' ORDER BY c.conrelid::regclass::text, c.conname, c.contype'
+eventlink.attendance|attendance_attendance_id_not_null|n|NOT NULL attendance_id
+eventlink.attendance|attendance_checked_in_at_not_null|n|NOT NULL checked_in_at
+eventlink.attendance|attendance_checked_in_by_fkey|f|FOREIGN KEY (checked_in_by) REFERENCES eventlink.users(user_id) ON DELETE SET NULL
+eventlink.attendance|attendance_pkey|p|PRIMARY KEY (attendance_id)
+eventlink.attendance|attendance_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.attendance|attendance_registration_id_key|u|UNIQUE (registration_id)
+eventlink.attendance|attendance_registration_id_not_null|n|NOT NULL registration_id
+eventlink.contacts|chk_no_self_contact|c|CHECK ((requester_id <> addressee_id))
+eventlink.contacts|contacts_addressee_id_fkey|f|FOREIGN KEY (addressee_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.contacts|contacts_addressee_id_not_null|n|NOT NULL addressee_id
+eventlink.contacts|contacts_contact_id_not_null|n|NOT NULL contact_id
+eventlink.contacts|contacts_pkey|p|PRIMARY KEY (contact_id)
+eventlink.contacts|contacts_requested_at_not_null|n|NOT NULL requested_at
+eventlink.contacts|contacts_requester_id_fkey|f|FOREIGN KEY (requester_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.contacts|contacts_requester_id_not_null|n|NOT NULL requester_id
+eventlink.contacts|contacts_status_check|c|CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'accepted'::character varying, 'declined'::character varying])::text[])))
+eventlink.contacts|contacts_status_not_null|n|NOT NULL status
+eventlink.event_registrations|event_registrations_event_id_fkey|f|FOREIGN KEY (event_id) REFERENCES eventlink.events(event_id) ON DELETE CASCADE
+eventlink.event_registrations|event_registrations_event_id_not_null|n|NOT NULL event_id
+eventlink.event_registrations|event_registrations_pkey|p|PRIMARY KEY (registration_id)
+eventlink.event_registrations|event_registrations_registered_at_not_null|n|NOT NULL registered_at
+eventlink.event_registrations|event_registrations_registration_id_not_null|n|NOT NULL registration_id
+eventlink.event_registrations|event_registrations_status_check|c|CHECK (((status)::text = ANY ((ARRAY['confirmed'::character varying, 'cancelled'::character varying])::text[])))
+eventlink.event_registrations|event_registrations_status_not_null|n|NOT NULL status
+eventlink.event_registrations|event_registrations_user_id_fkey|f|FOREIGN KEY (user_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.event_registrations|event_registrations_user_id_not_null|n|NOT NULL user_id
+eventlink.event_registrations|uq_user_event_registration|u|UNIQUE (user_id, event_id)
+eventlink.event_reviews|event_reviews_created_at_not_null|n|NOT NULL created_at
+eventlink.event_reviews|event_reviews_pkey|p|PRIMARY KEY (review_id)
+eventlink.event_reviews|event_reviews_rating_check|c|CHECK (((rating >= 1) AND (rating <= 5)))
+eventlink.event_reviews|event_reviews_rating_not_null|n|NOT NULL rating
+eventlink.event_reviews|event_reviews_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.event_reviews|event_reviews_registration_id_key|u|UNIQUE (registration_id)
+eventlink.event_reviews|event_reviews_registration_id_not_null|n|NOT NULL registration_id
+eventlink.event_reviews|event_reviews_review_id_not_null|n|NOT NULL review_id
+eventlink.event_sessions|chk_session_dates|c|CHECK ((ends_at > starts_at))
+eventlink.event_sessions|event_sessions_ends_at_not_null|n|NOT NULL ends_at
+eventlink.event_sessions|event_sessions_event_id_fkey|f|FOREIGN KEY (event_id) REFERENCES eventlink.events(event_id) ON DELETE CASCADE
+eventlink.event_sessions|event_sessions_event_id_not_null|n|NOT NULL event_id
+eventlink.event_sessions|event_sessions_pkey|p|PRIMARY KEY (session_id)
+eventlink.event_sessions|event_sessions_session_id_not_null|n|NOT NULL session_id
+eventlink.event_sessions|event_sessions_session_title_check|c|CHECK ((length(btrim((session_title)::text)) > 0))
+eventlink.event_sessions|event_sessions_session_title_not_null|n|NOT NULL session_title
+eventlink.event_sessions|event_sessions_starts_at_not_null|n|NOT NULL starts_at
+eventlink.events|chk_event_dates|c|CHECK ((ends_at > starts_at))
+eventlink.events|events_capacity_check|c|CHECK ((capacity > 0))
+eventlink.events|events_capacity_not_null|n|NOT NULL capacity
+eventlink.events|events_created_at_not_null|n|NOT NULL created_at
+eventlink.events|events_ends_at_not_null|n|NOT NULL ends_at
+eventlink.events|events_event_id_not_null|n|NOT NULL event_id
+eventlink.events|events_event_status_check|c|CHECK (((event_status)::text = ANY ((ARRAY['draft'::character varying, 'published'::character varying, 'cancelled'::character varying, 'completed'::character varying])::text[])))
+eventlink.events|events_event_status_not_null|n|NOT NULL event_status
+eventlink.events|events_organizer_id_fkey|f|FOREIGN KEY (organizer_id) REFERENCES eventlink.users(user_id) ON DELETE RESTRICT
+eventlink.events|events_organizer_id_not_null|n|NOT NULL organizer_id
+eventlink.events|events_pkey|p|PRIMARY KEY (event_id)
+eventlink.events|events_starts_at_not_null|n|NOT NULL starts_at
+eventlink.events|events_ticket_price_check|c|CHECK ((ticket_price >= (0)::numeric))
+eventlink.events|events_ticket_price_not_null|n|NOT NULL ticket_price
+eventlink.events|events_title_check|c|CHECK ((length(btrim((title)::text)) > 0))
+eventlink.events|events_title_not_null|n|NOT NULL title
+eventlink.messages|chk_no_self_message|c|CHECK ((sender_id <> recipient_id))
+eventlink.messages|messages_message_body_check|c|CHECK (((length(btrim(message_body)) >= 1) AND (length(btrim(message_body)) <= 2000)))
+eventlink.messages|messages_message_body_not_null|n|NOT NULL message_body
+eventlink.messages|messages_message_id_not_null|n|NOT NULL message_id
+eventlink.messages|messages_pkey|p|PRIMARY KEY (message_id)
+eventlink.messages|messages_recipient_id_fkey|f|FOREIGN KEY (recipient_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.messages|messages_recipient_id_not_null|n|NOT NULL recipient_id
+eventlink.messages|messages_sender_id_fkey|f|FOREIGN KEY (sender_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.messages|messages_sender_id_not_null|n|NOT NULL sender_id
+eventlink.messages|messages_sent_at_not_null|n|NOT NULL sent_at
+eventlink.social_accounts|social_accounts_pkey|p|PRIMARY KEY (social_account_id)
+eventlink.social_accounts|social_accounts_platform_id_fkey|f|FOREIGN KEY (platform_id) REFERENCES eventlink.social_platforms(platform_id) ON DELETE RESTRICT
+eventlink.social_accounts|social_accounts_platform_id_not_null|n|NOT NULL platform_id
+eventlink.social_accounts|social_accounts_profile_url_check|c|CHECK ((profile_url ~~ 'https://%'::text))
+eventlink.social_accounts|social_accounts_profile_url_not_null|n|NOT NULL profile_url
+eventlink.social_accounts|social_accounts_social_account_id_not_null|n|NOT NULL social_account_id
+eventlink.social_accounts|social_accounts_user_id_fkey|f|FOREIGN KEY (user_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.social_accounts|social_accounts_user_id_not_null|n|NOT NULL user_id
+eventlink.social_accounts|social_accounts_visibility_check|c|CHECK (((visibility)::text = ANY ((ARRAY['public'::character varying, 'connections'::character varying, 'private'::character varying])::text[])))
+eventlink.social_accounts|social_accounts_visibility_not_null|n|NOT NULL visibility
+eventlink.social_accounts|uq_social_account_platform|u|UNIQUE (user_id, platform_id)
+eventlink.social_platforms|social_platforms_pkey|p|PRIMARY KEY (platform_id)
+eventlink.social_platforms|social_platforms_platform_id_not_null|n|NOT NULL platform_id
+eventlink.social_platforms|social_platforms_platform_name_key|u|UNIQUE (platform_name)
+eventlink.social_platforms|social_platforms_platform_name_not_null|n|NOT NULL platform_name
+eventlink.tickets|tickets_booked_at_not_null|n|NOT NULL booked_at
+eventlink.tickets|tickets_pkey|p|PRIMARY KEY (ticket_id)
+eventlink.tickets|tickets_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.tickets|tickets_registration_id_key|u|UNIQUE (registration_id)
+eventlink.tickets|tickets_registration_id_not_null|n|NOT NULL registration_id
+eventlink.tickets|tickets_status_check|c|CHECK (((status)::text = ANY ((ARRAY['booked'::character varying, 'cancelled'::character varying])::text[])))
+eventlink.tickets|tickets_status_not_null|n|NOT NULL status
+eventlink.tickets|tickets_ticket_code_key|u|UNIQUE (ticket_code)
+eventlink.tickets|tickets_ticket_code_not_null|n|NOT NULL ticket_code
+eventlink.tickets|tickets_ticket_id_not_null|n|NOT NULL ticket_id
+eventlink.users|users_created_at_not_null|n|NOT NULL created_at
+eventlink.users|users_email_check|c|CHECK ((POSITION(('@'::text) IN (email)) > 1))
+eventlink.users|users_email_not_null|n|NOT NULL email
+eventlink.users|users_full_name_check|c|CHECK ((length(btrim((full_name)::text)) > 0))
+eventlink.users|users_full_name_not_null|n|NOT NULL full_name
+eventlink.users|users_password_hash_check|c|CHECK ((length(password_hash) >= 20))
+eventlink.users|users_password_hash_not_null|n|NOT NULL password_hash
+eventlink.users|users_pkey|p|PRIMARY KEY (user_id)
+eventlink.users|users_user_id_not_null|n|NOT NULL user_id
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT c.conrelid::regclass::text || '"'"'|'"'"' || c.conname || '"'"'|'"'"' || c.contype::text || '"'"'|'"'"' || pg_get_constraintdef(c.oid) FROM pg_constraint c JOIN pg_namespace n ON n.oid=c.connamespace WHERE n.nspname='"'"'eventlink'"'"' ORDER BY c.conrelid::regclass::text, c.conname, c.contype'
+eventlink.attendance|attendance_attendance_id_not_null|n|NOT NULL attendance_id
+eventlink.attendance|attendance_checked_in_at_not_null|n|NOT NULL checked_in_at
+eventlink.attendance|attendance_checked_in_by_fkey|f|FOREIGN KEY (checked_in_by) REFERENCES eventlink.users(user_id) ON DELETE SET NULL
+eventlink.attendance|attendance_pkey|p|PRIMARY KEY (attendance_id)
+eventlink.attendance|attendance_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.attendance|attendance_registration_id_key|u|UNIQUE (registration_id)
+eventlink.attendance|attendance_registration_id_not_null|n|NOT NULL registration_id
+eventlink.contacts|chk_no_self_contact|c|CHECK ((requester_id <> addressee_id))
+eventlink.contacts|contacts_addressee_id_fkey|f|FOREIGN KEY (addressee_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.contacts|contacts_addressee_id_not_null|n|NOT NULL addressee_id
+eventlink.contacts|contacts_contact_id_not_null|n|NOT NULL contact_id
+eventlink.contacts|contacts_pkey|p|PRIMARY KEY (contact_id)
+eventlink.contacts|contacts_requested_at_not_null|n|NOT NULL requested_at
+eventlink.contacts|contacts_requester_id_fkey|f|FOREIGN KEY (requester_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.contacts|contacts_requester_id_not_null|n|NOT NULL requester_id
+eventlink.contacts|contacts_status_check|c|CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('accepted'::character varying)::text, ('declined'::character varying)::text])))
+eventlink.contacts|contacts_status_not_null|n|NOT NULL status
+eventlink.event_registrations|event_registrations_event_id_fkey|f|FOREIGN KEY (event_id) REFERENCES eventlink.events(event_id) ON DELETE CASCADE
+eventlink.event_registrations|event_registrations_event_id_not_null|n|NOT NULL event_id
+eventlink.event_registrations|event_registrations_pkey|p|PRIMARY KEY (registration_id)
+eventlink.event_registrations|event_registrations_registered_at_not_null|n|NOT NULL registered_at
+eventlink.event_registrations|event_registrations_registration_id_not_null|n|NOT NULL registration_id
+eventlink.event_registrations|event_registrations_status_check|c|CHECK (((status)::text = ANY (ARRAY[('confirmed'::character varying)::text, ('cancelled'::character varying)::text])))
+eventlink.event_registrations|event_registrations_status_not_null|n|NOT NULL status
+eventlink.event_registrations|event_registrations_user_id_fkey|f|FOREIGN KEY (user_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.event_registrations|event_registrations_user_id_not_null|n|NOT NULL user_id
+eventlink.event_registrations|uq_user_event_registration|u|UNIQUE (user_id, event_id)
+eventlink.event_reviews|event_reviews_created_at_not_null|n|NOT NULL created_at
+eventlink.event_reviews|event_reviews_pkey|p|PRIMARY KEY (review_id)
+eventlink.event_reviews|event_reviews_rating_check|c|CHECK (((rating >= 1) AND (rating <= 5)))
+eventlink.event_reviews|event_reviews_rating_not_null|n|NOT NULL rating
+eventlink.event_reviews|event_reviews_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.event_reviews|event_reviews_registration_id_key|u|UNIQUE (registration_id)
+eventlink.event_reviews|event_reviews_registration_id_not_null|n|NOT NULL registration_id
+eventlink.event_reviews|event_reviews_review_id_not_null|n|NOT NULL review_id
+eventlink.event_sessions|chk_session_dates|c|CHECK ((ends_at > starts_at))
+eventlink.event_sessions|event_sessions_ends_at_not_null|n|NOT NULL ends_at
+eventlink.event_sessions|event_sessions_event_id_fkey|f|FOREIGN KEY (event_id) REFERENCES eventlink.events(event_id) ON DELETE CASCADE
+eventlink.event_sessions|event_sessions_event_id_not_null|n|NOT NULL event_id
+eventlink.event_sessions|event_sessions_pkey|p|PRIMARY KEY (session_id)
+eventlink.event_sessions|event_sessions_session_id_not_null|n|NOT NULL session_id
+eventlink.event_sessions|event_sessions_session_title_check|c|CHECK ((length(btrim((session_title)::text)) > 0))
+eventlink.event_sessions|event_sessions_session_title_not_null|n|NOT NULL session_title
+eventlink.event_sessions|event_sessions_starts_at_not_null|n|NOT NULL starts_at
+eventlink.events|chk_event_dates|c|CHECK ((ends_at > starts_at))
+eventlink.events|events_capacity_check|c|CHECK ((capacity > 0))
+eventlink.events|events_capacity_not_null|n|NOT NULL capacity
+eventlink.events|events_created_at_not_null|n|NOT NULL created_at
+eventlink.events|events_ends_at_not_null|n|NOT NULL ends_at
+eventlink.events|events_event_id_not_null|n|NOT NULL event_id
+eventlink.events|events_event_status_check|c|CHECK (((event_status)::text = ANY (ARRAY[('draft'::character varying)::text, ('published'::character varying)::text, ('cancelled'::character varying)::text, ('completed'::character varying)::text])))
+eventlink.events|events_event_status_not_null|n|NOT NULL event_status
+eventlink.events|events_organizer_id_fkey|f|FOREIGN KEY (organizer_id) REFERENCES eventlink.users(user_id) ON DELETE RESTRICT
+eventlink.events|events_organizer_id_not_null|n|NOT NULL organizer_id
+eventlink.events|events_pkey|p|PRIMARY KEY (event_id)
+eventlink.events|events_starts_at_not_null|n|NOT NULL starts_at
+eventlink.events|events_ticket_price_check|c|CHECK ((ticket_price >= (0)::numeric))
+eventlink.events|events_ticket_price_not_null|n|NOT NULL ticket_price
+eventlink.events|events_title_check|c|CHECK ((length(btrim((title)::text)) > 0))
+eventlink.events|events_title_not_null|n|NOT NULL title
+eventlink.messages|chk_no_self_message|c|CHECK ((sender_id <> recipient_id))
+eventlink.messages|messages_message_body_check|c|CHECK (((length(btrim(message_body)) >= 1) AND (length(btrim(message_body)) <= 2000)))
+eventlink.messages|messages_message_body_not_null|n|NOT NULL message_body
+eventlink.messages|messages_message_id_not_null|n|NOT NULL message_id
+eventlink.messages|messages_pkey|p|PRIMARY KEY (message_id)
+eventlink.messages|messages_recipient_id_fkey|f|FOREIGN KEY (recipient_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.messages|messages_recipient_id_not_null|n|NOT NULL recipient_id
+eventlink.messages|messages_sender_id_fkey|f|FOREIGN KEY (sender_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.messages|messages_sender_id_not_null|n|NOT NULL sender_id
+eventlink.messages|messages_sent_at_not_null|n|NOT NULL sent_at
+eventlink.social_accounts|social_accounts_pkey|p|PRIMARY KEY (social_account_id)
+eventlink.social_accounts|social_accounts_platform_id_fkey|f|FOREIGN KEY (platform_id) REFERENCES eventlink.social_platforms(platform_id) ON DELETE RESTRICT
+eventlink.social_accounts|social_accounts_platform_id_not_null|n|NOT NULL platform_id
+eventlink.social_accounts|social_accounts_profile_url_check|c|CHECK ((profile_url ~~ 'https://%'::text))
+eventlink.social_accounts|social_accounts_profile_url_not_null|n|NOT NULL profile_url
+eventlink.social_accounts|social_accounts_social_account_id_not_null|n|NOT NULL social_account_id
+eventlink.social_accounts|social_accounts_user_id_fkey|f|FOREIGN KEY (user_id) REFERENCES eventlink.users(user_id) ON DELETE CASCADE
+eventlink.social_accounts|social_accounts_user_id_not_null|n|NOT NULL user_id
+eventlink.social_accounts|social_accounts_visibility_check|c|CHECK (((visibility)::text = ANY (ARRAY[('public'::character varying)::text, ('connections'::character varying)::text, ('private'::character varying)::text])))
+eventlink.social_accounts|social_accounts_visibility_not_null|n|NOT NULL visibility
+eventlink.social_accounts|uq_social_account_platform|u|UNIQUE (user_id, platform_id)
+eventlink.social_platforms|social_platforms_pkey|p|PRIMARY KEY (platform_id)
+eventlink.social_platforms|social_platforms_platform_id_not_null|n|NOT NULL platform_id
+eventlink.social_platforms|social_platforms_platform_name_key|u|UNIQUE (platform_name)
+eventlink.social_platforms|social_platforms_platform_name_not_null|n|NOT NULL platform_name
+eventlink.tickets|tickets_booked_at_not_null|n|NOT NULL booked_at
+eventlink.tickets|tickets_pkey|p|PRIMARY KEY (ticket_id)
+eventlink.tickets|tickets_registration_id_fkey|f|FOREIGN KEY (registration_id) REFERENCES eventlink.event_registrations(registration_id) ON DELETE CASCADE
+eventlink.tickets|tickets_registration_id_key|u|UNIQUE (registration_id)
+eventlink.tickets|tickets_registration_id_not_null|n|NOT NULL registration_id
+eventlink.tickets|tickets_status_check|c|CHECK (((status)::text = ANY (ARRAY[('booked'::character varying)::text, ('cancelled'::character varying)::text])))
+eventlink.tickets|tickets_status_not_null|n|NOT NULL status
+eventlink.tickets|tickets_ticket_code_key|u|UNIQUE (ticket_code)
+eventlink.tickets|tickets_ticket_code_not_null|n|NOT NULL ticket_code
+eventlink.tickets|tickets_ticket_id_not_null|n|NOT NULL ticket_id
+eventlink.users|users_created_at_not_null|n|NOT NULL created_at
+eventlink.users|users_email_check|c|CHECK ((POSITION(('@'::text) IN (email)) > 1))
+eventlink.users|users_email_not_null|n|NOT NULL email
+eventlink.users|users_full_name_check|c|CHECK ((length(btrim((full_name)::text)) > 0))
+eventlink.users|users_full_name_not_null|n|NOT NULL full_name
+eventlink.users|users_password_hash_check|c|CHECK ((length(password_hash) >= 20))
+eventlink.users|users_password_hash_not_null|n|NOT NULL password_hash
+eventlink.users|users_pkey|p|PRIMARY KEY (user_id)
+eventlink.users|users_user_id_not_null|n|NOT NULL user_id
+PASS Primary/foreign/check constraints restored: 104 definitions; equivalent text-array CHECK casts normalized
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT indexname || '"'"'|'"'"' || indexdef FROM pg_indexes WHERE schemaname='"'"'eventlink'"'"' ORDER BY indexname'
+attendance_pkey|CREATE UNIQUE INDEX attendance_pkey ON eventlink.attendance USING btree (attendance_id)
+attendance_registration_id_key|CREATE UNIQUE INDEX attendance_registration_id_key ON eventlink.attendance USING btree (registration_id)
+contacts_pkey|CREATE UNIQUE INDEX contacts_pkey ON eventlink.contacts USING btree (contact_id)
+event_registrations_pkey|CREATE UNIQUE INDEX event_registrations_pkey ON eventlink.event_registrations USING btree (registration_id)
+event_reviews_pkey|CREATE UNIQUE INDEX event_reviews_pkey ON eventlink.event_reviews USING btree (review_id)
+event_reviews_registration_id_key|CREATE UNIQUE INDEX event_reviews_registration_id_key ON eventlink.event_reviews USING btree (registration_id)
+event_sessions_pkey|CREATE UNIQUE INDEX event_sessions_pkey ON eventlink.event_sessions USING btree (session_id)
+events_pkey|CREATE UNIQUE INDEX events_pkey ON eventlink.events USING btree (event_id)
+idx_events_organizer|CREATE INDEX idx_events_organizer ON eventlink.events USING btree (organizer_id)
+idx_messages_inbox|CREATE INDEX idx_messages_inbox ON eventlink.messages USING btree (recipient_id, sent_at DESC)
+idx_messages_sender|CREATE INDEX idx_messages_sender ON eventlink.messages USING btree (sender_id, sent_at DESC)
+idx_registrations_event_status|CREATE INDEX idx_registrations_event_status ON eventlink.event_registrations USING btree (event_id, status)
+idx_sessions_event_time|CREATE INDEX idx_sessions_event_time ON eventlink.event_sessions USING btree (event_id, starts_at)
+idx_social_accounts_user|CREATE INDEX idx_social_accounts_user ON eventlink.social_accounts USING btree (user_id)
+messages_pkey|CREATE UNIQUE INDEX messages_pkey ON eventlink.messages USING btree (message_id)
+social_accounts_pkey|CREATE UNIQUE INDEX social_accounts_pkey ON eventlink.social_accounts USING btree (social_account_id)
+social_platforms_pkey|CREATE UNIQUE INDEX social_platforms_pkey ON eventlink.social_platforms USING btree (platform_id)
+social_platforms_platform_name_key|CREATE UNIQUE INDEX social_platforms_platform_name_key ON eventlink.social_platforms USING btree (platform_name)
+tickets_pkey|CREATE UNIQUE INDEX tickets_pkey ON eventlink.tickets USING btree (ticket_id)
+tickets_registration_id_key|CREATE UNIQUE INDEX tickets_registration_id_key ON eventlink.tickets USING btree (registration_id)
+tickets_ticket_code_key|CREATE UNIQUE INDEX tickets_ticket_code_key ON eventlink.tickets USING btree (ticket_code)
+uq_contacts_unordered_pair|CREATE UNIQUE INDEX uq_contacts_unordered_pair ON eventlink.contacts USING btree (LEAST(requester_id, addressee_id), GREATEST(requester_id, addressee_id))
+uq_social_account_platform|CREATE UNIQUE INDEX uq_social_account_platform ON eventlink.social_accounts USING btree (user_id, platform_id)
+uq_user_event_registration|CREATE UNIQUE INDEX uq_user_event_registration ON eventlink.event_registrations USING btree (user_id, event_id)
+uq_users_email_lower|CREATE UNIQUE INDEX uq_users_email_lower ON eventlink.users USING btree (lower((email)::text))
+users_pkey|CREATE UNIQUE INDEX users_pkey ON eventlink.users USING btree (user_id)
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT indexname || '"'"'|'"'"' || indexdef FROM pg_indexes WHERE schemaname='"'"'eventlink'"'"' ORDER BY indexname'
+attendance_pkey|CREATE UNIQUE INDEX attendance_pkey ON eventlink.attendance USING btree (attendance_id)
+attendance_registration_id_key|CREATE UNIQUE INDEX attendance_registration_id_key ON eventlink.attendance USING btree (registration_id)
+contacts_pkey|CREATE UNIQUE INDEX contacts_pkey ON eventlink.contacts USING btree (contact_id)
+event_registrations_pkey|CREATE UNIQUE INDEX event_registrations_pkey ON eventlink.event_registrations USING btree (registration_id)
+event_reviews_pkey|CREATE UNIQUE INDEX event_reviews_pkey ON eventlink.event_reviews USING btree (review_id)
+event_reviews_registration_id_key|CREATE UNIQUE INDEX event_reviews_registration_id_key ON eventlink.event_reviews USING btree (registration_id)
+event_sessions_pkey|CREATE UNIQUE INDEX event_sessions_pkey ON eventlink.event_sessions USING btree (session_id)
+events_pkey|CREATE UNIQUE INDEX events_pkey ON eventlink.events USING btree (event_id)
+idx_events_organizer|CREATE INDEX idx_events_organizer ON eventlink.events USING btree (organizer_id)
+idx_messages_inbox|CREATE INDEX idx_messages_inbox ON eventlink.messages USING btree (recipient_id, sent_at DESC)
+idx_messages_sender|CREATE INDEX idx_messages_sender ON eventlink.messages USING btree (sender_id, sent_at DESC)
+idx_registrations_event_status|CREATE INDEX idx_registrations_event_status ON eventlink.event_registrations USING btree (event_id, status)
+idx_sessions_event_time|CREATE INDEX idx_sessions_event_time ON eventlink.event_sessions USING btree (event_id, starts_at)
+idx_social_accounts_user|CREATE INDEX idx_social_accounts_user ON eventlink.social_accounts USING btree (user_id)
+messages_pkey|CREATE UNIQUE INDEX messages_pkey ON eventlink.messages USING btree (message_id)
+social_accounts_pkey|CREATE UNIQUE INDEX social_accounts_pkey ON eventlink.social_accounts USING btree (social_account_id)
+social_platforms_pkey|CREATE UNIQUE INDEX social_platforms_pkey ON eventlink.social_platforms USING btree (platform_id)
+social_platforms_platform_name_key|CREATE UNIQUE INDEX social_platforms_platform_name_key ON eventlink.social_platforms USING btree (platform_name)
+tickets_pkey|CREATE UNIQUE INDEX tickets_pkey ON eventlink.tickets USING btree (ticket_id)
+tickets_registration_id_key|CREATE UNIQUE INDEX tickets_registration_id_key ON eventlink.tickets USING btree (registration_id)
+tickets_ticket_code_key|CREATE UNIQUE INDEX tickets_ticket_code_key ON eventlink.tickets USING btree (ticket_code)
+uq_contacts_unordered_pair|CREATE UNIQUE INDEX uq_contacts_unordered_pair ON eventlink.contacts USING btree (LEAST(requester_id, addressee_id), GREATEST(requester_id, addressee_id))
+uq_social_account_platform|CREATE UNIQUE INDEX uq_social_account_platform ON eventlink.social_accounts USING btree (user_id, platform_id)
+uq_user_event_registration|CREATE UNIQUE INDEX uq_user_event_registration ON eventlink.event_registrations USING btree (user_id, event_id)
+uq_users_email_lower|CREATE UNIQUE INDEX uq_users_email_lower ON eventlink.users USING btree (lower((email)::text))
+users_pkey|CREATE UNIQUE INDEX users_pkey ON eventlink.users USING btree (user_id)
+PASS Indexes and unique keys restored: 26 indexes
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.attendance AS t'
+89|1e076ed75ba768fb45778bba0a5d5314
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.contacts AS t'
+8|0a8499d2b848701f3c024f00d3271a52
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_registrations AS t'
+202|fec7b7862f9e5235c78c245a520543bd
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_reviews AS t'
+68|7eb784e8acfa0e74f75ba9190b8e0e5c
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_sessions AS t'
+6|91a653ab7283e43be5281efe1b8c2977
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.events AS t'
+7|2c6c21683f557b467aee214e1ac9f889
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.messages AS t'
+8|71e7a5d5abe60b838ac3e54e22e4c492
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_accounts AS t'
+9|45ebe64135f6fb69328bd49d5baa2e98
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_platforms AS t'
+4|b49a2cf7c2de9fb24363884557f86ccb
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.tickets AS t'
+165|965552fbf3131ffb2716b5fb574c1077
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.users AS t'
+89|40c13c2f112f421f4c81e6e070a00004
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.attendance AS t'
+89|1e076ed75ba768fb45778bba0a5d5314
+PASS Data preserved: eventlink.attendance: rows=89, md5=1e076ed75ba768fb45778bba0a5d5314
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.contacts AS t'
+8|0a8499d2b848701f3c024f00d3271a52
+PASS Data preserved: eventlink.contacts: rows=8, md5=0a8499d2b848701f3c024f00d3271a52
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_registrations AS t'
+202|fec7b7862f9e5235c78c245a520543bd
+PASS Data preserved: eventlink.event_registrations: rows=202, md5=fec7b7862f9e5235c78c245a520543bd
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_reviews AS t'
+68|7eb784e8acfa0e74f75ba9190b8e0e5c
+PASS Data preserved: eventlink.event_reviews: rows=68, md5=7eb784e8acfa0e74f75ba9190b8e0e5c
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_sessions AS t'
+6|91a653ab7283e43be5281efe1b8c2977
+PASS Data preserved: eventlink.event_sessions: rows=6, md5=91a653ab7283e43be5281efe1b8c2977
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.events AS t'
+7|2c6c21683f557b467aee214e1ac9f889
+PASS Data preserved: eventlink.events: rows=7, md5=2c6c21683f557b467aee214e1ac9f889
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.messages AS t'
+8|71e7a5d5abe60b838ac3e54e22e4c492
+PASS Data preserved: eventlink.messages: rows=8, md5=71e7a5d5abe60b838ac3e54e22e4c492
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_accounts AS t'
+9|45ebe64135f6fb69328bd49d5baa2e98
+PASS Data preserved: eventlink.social_accounts: rows=9, md5=45ebe64135f6fb69328bd49d5baa2e98
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_platforms AS t'
+4|b49a2cf7c2de9fb24363884557f86ccb
+PASS Data preserved: eventlink.social_platforms: rows=4, md5=b49a2cf7c2de9fb24363884557f86ccb
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.tickets AS t'
+165|965552fbf3131ffb2716b5fb574c1077
+PASS Data preserved: eventlink.tickets: rows=165, md5=965552fbf3131ffb2716b5fb574c1077
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787 -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.users AS t'
+89|40c13c2f112f421f4c81e6e070a00004
+PASS Data preserved: eventlink.users: rows=89, md5=40c13c2f112f421f4c81e6e070a00004
+$ psql -X -v ON_ERROR_STOP=1 -d eventlink_db -c '\copy (SELECT event_id, title, event_status, capacity FROM eventlink.events ORDER BY event_id) TO '"'"'/Users/aizirekmyrzabayeva/Downloads/eventlink/output/backups/eventlink_events_20261217_144942_59787.csv'"'"' WITH (FORMAT csv, HEADER true)'
+COPY 7
+PASS Client-side CSV exported: 7 event rows
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_verify_20261217_144942_59787
+BEGIN
+CREATE TABLE
+COPY 7
+CSV_MATCH
+ROLLBACK
+PASS CSV import round trip matches original events
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.attendance AS t'
+89|1e076ed75ba768fb45778bba0a5d5314
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.contacts AS t'
+8|0a8499d2b848701f3c024f00d3271a52
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_registrations AS t'
+202|fec7b7862f9e5235c78c245a520543bd
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_reviews AS t'
+68|7eb784e8acfa0e74f75ba9190b8e0e5c
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.event_sessions AS t'
+6|91a653ab7283e43be5281efe1b8c2977
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.events AS t'
+7|2c6c21683f557b467aee214e1ac9f889
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.messages AS t'
+8|71e7a5d5abe60b838ac3e54e22e4c492
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_accounts AS t'
+9|45ebe64135f6fb69328bd49d5baa2e98
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.social_platforms AS t'
+4|b49a2cf7c2de9fb24363884557f86ccb
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.tickets AS t'
+165|965552fbf3131ffb2716b5fb574c1077
+$ psql -X -A -t -v ON_ERROR_STOP=1 -d eventlink_db -c 'SELECT COUNT(*)::text || '"'"'|'"'"' || md5(COALESCE(string_agg(to_jsonb(t)::text, E'"'"'\n'"'"' ORDER BY to_jsonb(t)::text), '"'"''"'"')) FROM eventlink.users AS t'
+89|40c13c2f112f421f4c81e6e070a00004
+PASS Source data still intact
+SUCCESS: 24 / 24 checks passed
+Original eventlink_db was NEVER dropped, reset, or modified by this script.
+Demo restore database preserved for pgAdmin inspection: eventlink_verify_20261217_144942_59787
+Backup .dump and CSV files are ignored by Git; do not upload actual user data.
