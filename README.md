@@ -1,75 +1,116 @@
-# EventLink — Event Networking and Social Profile Management
+# EventLink — Event Networking & Social Profile Management
 
-**AUCA Database Systems · Final Project · PostgreSQL 18 + Python Flask + HTML/CSS/JavaScript**
+**AUCA · Database Systems Final Project**
 
-EventLink is an event-networking application for discovering events, sharing social profiles with privacy controls, registering, booking tickets, managing schedules, adding contacts, sending messages, checking attendance and leaving reviews. The goal is to demonstrate a **working relational database and realistic SQL-backed business operations**, not static sample pages.
+**Tech stack:** PostgreSQL 18 · Python 3.11+ · Flask · psycopg · HTML · CSS · JavaScript
 
-> **Current development status:** Steps 01–03 have been executed locally: database schema (11 tables, 7 successful constraint checks), SQL/transactions (10 successful checks) and Flask API (26 successful live checks). **Step 04 frontend code is included; the full UI still needs to be run and verified locally.** Screenshots and logs must be captured from real local executions. Security testing, Backup & Restore, and final presentation/video remain.
+EventLink is a full-stack event networking application where organizers create events and schedules, participants register and reserve tickets, and attendees connect through profiles, contact requests and messages. PostgreSQL stores the real application data and enforces relational constraints and transactional business rules.
+
+> **Project status (December 2026):** Database, SQL/transactions, Flask API, web frontend, security checks, and backup/restore were implemented and tested locally. The separate GitHub repository and evidence are available. A final recorded demo, presentation/defense, and the required Oracle Academy certificate are still pending.
+
+## At a glance
+
+| Component | Verified local result | Evidence |
+|---|---|---|
+| Database model | 11 tables, **7/7** constraint smoke checks | [ER diagram](docs/er-diagram.png) · [SQL smoke-test log](output/logs/step01-smoke-test.txt) |
+| SQL transactions | **10/10** checks | [Transaction test log](output/logs/step02-transaction-tests.txt) |
+| Flask backend API | **26/26** live API checks | [API test log](output/logs/step03-backend-tests.txt) |
+| Frontend integration | **7/7** HTTP smoke checks | [UI smoke-test log](output/logs/step04-ui-tests.txt) |
+| Security & SQL injection | **21/21** checks, with 3 deployment warnings | [Security test log](output/logs/step05-security-tests.txt) |
+| PostgreSQL backup & restore | **24/24** checks | [Restore verification log](output/logs/step06-results.txt) |
+
+*The frontend smoke checks validate page/assets, database connectivity, and access protection; they are not a substitute for manually demonstrating every user journey during the defense. These results are records of local runs, not continuously running CI.*
+
+## Application preview
+
+| Event discovery | Organizer reports |
+|---|---|
+| ![EventLink event directory](output/screenshots/06-interface/events.png) | ![EventLink organizer reports](output/screenshots/06-interface/reports.png) |
+| My events and tickets | Networking |
+| ![EventLink tickets](output/screenshots/06-interface/tickets.png) | ![EventLink connections](output/screenshots/06-interface/networking.png) |
+
+More real local UI screenshots: [sign-in](output/screenshots/06-interface/login.png), [create event](output/screenshots/06-interface/create-event.png), [messages](output/screenshots/06-interface/messages.png), [profile](output/screenshots/06-interface/profile.png).
+
+## What users can do
+
+- Create an account, sign in and manage a profile with social accounts and privacy settings.
+- Discover events, filter/search, view schedules and see other participants where authorized.
+- As an organizer, create events, add agenda sessions, manage participation/check-in and view SQL-powered reports.
+- As a participant, register for events and book tickets with capacity and duplicate-booking protection.
+- Send and accept contact requests, exchange messages between accepted contacts and leave reviews for completed events.
+
+Ticket reservations are stored in PostgreSQL; **there is no payment gateway**. EventLink is a locally demonstrated course project, not a deployed production service.
+
+## Architecture
+
+~~~text
+Browser (HTML/CSS/JavaScript)
+          | fetch('/api/...') + session cookie + CSRF token
+          v
+Flask HTTP API (backend/app.py)
+          | parameterized SQL via psycopg
+          v
+PostgreSQL 18 (eventlink_db, schema: eventlink)
+          | constraints, JOINs, stored functions, transactions
+          v
+Users · Events · Registrations · Tickets · Contacts · Messages · More
+~~~
+
+The frontend is served by the same Flask application and uses live API data rather than hardcoded sample records. See [frontend implementation](docs/step04-frontend.md) and [backend API documentation](docs/step03-backend.md).
 
 ## Database design
 
-![EventLink ER Diagram — 11 normalized tables](docs/er-diagram.png)
+![ER diagram showing the eleven EventLink tables](docs/er-diagram.png)
 
-The editable [Mermaid ERD](docs/er-diagram.mmd), [database-design notes](docs/database-design.md) and [PostgreSQL schema](database/schema.sql) explain entities, attributes, PK/FK relationships, indexes, 1:1, 1:N and M:N junction tables, and 1NF–3NF normalization. Main entities: `users`, `social_platforms`, `social_accounts`, `events`, `event_sessions`, `event_registrations`, `tickets`, `contacts`, `messages`, `attendance`, `event_reviews`.
+**11 tables:** `users`, `social_platforms`, `social_accounts`, `events`, `event_sessions`, `event_registrations`, `tickets`, `contacts`, `messages`, `attendance`, and `event_reviews`.
 
-**Key correctness rules:**
-- `UNIQUE (user_id, event_id)` — one registration row per user/event.
-- `tickets.registration_id UNIQUE` — one ticket per registration.
-- Unique unordered contact pair — no duplicate friendship requests in reverse direction.
-- `CHECK` constraints for dates, prices, capacity, and review ratings.
-- `eventlink.book_ticket()` runs in a transaction and locks the event row via `FOR UPDATE` before counting booked seats. The booking constraint is enforced when writes use this function; direct database writes require appropriate role restrictions (Step 05).
+- Normalized relationships through **3NF**, including a many-to-many user/event junction table (`event_registrations`).
+- **PK / FK / UNIQUE / CHECK** constraints support data integrity.
+- `UNIQUE(user_id, event_id)` prevents duplicate registration; `tickets.registration_id UNIQUE` prevents a second ticket for one registration.
+- A unique unordered contact-pair index prevents reversed duplicate connections.
+- `eventlink.book_ticket()` uses an event-row `FOR UPDATE` lock to enforce capacity through the intended transactional booking path.
+- **17 example SQL queries** cover joins, filtering, grouping/aggregates, subqueries, CTEs, window functions and query plans.
 
-## Run the project locally
+Database resources: [PostgreSQL schema](database/schema.sql) · [editable Mermaid ERD](docs/er-diagram.mmd) · [design and 1NF–3NF explanation](docs/database-design.md) · [SQL catalog](docs/sql-query-catalog.md) · [queries.sql](database/queries.sql) · [transaction logic](database/transactions.sql).
 
-Requirements: macOS, Homebrew PostgreSQL 18, Python 3.11+, VS Code or Terminal. Run all commands from the `eventlink/` project root.
+## Run locally
 
-```bash
+**Requirements:** macOS, Homebrew PostgreSQL 18 running locally, Python 3.11+, and a local PostgreSQL account with permission to create a database. These instructions describe a new local development setup, not a production deployment.
+
+**1. Clone the project.**
+
+~~~bash
+git clone https://github.com/myrzabaeva-aiz/eventlink.git
+cd eventlink
 export PATH="$(brew --prefix postgresql@18)/bin:$PATH"
-```
+~~~
 
-**First-time only — destructive development schema setup:**
+**2. On a brand-new, disposable local database only, initialize schema and sample data.**
 
-```bash
+~~~bash
 bash scripts/run_step01.sh
-```
-
-**Then seed and SQL/transaction checks:**
-
-```bash
 bash scripts/run_step02.sh
-```
+~~~
 
-**Start the Flask backend and the Step 04 frontend** (leave this Terminal running):
+> **Destructive operation:** `run_step01.sh` executes the schema reset and drops/recreates `eventlink` objects. **Never rerun Step 01 on an existing EventLink database whose records you want to keep.** The project author should use her already-configured database as-is.
 
-```bash
-bash scripts/run_step04.sh
-```
+**3. Configure the Python environment and start the web application (first launch).**
 
-Open **http://127.0.0.1:5000/** to view EventLink's login/sign-up screen and then the live web app. `http://127.0.0.1:5000/api/health` still returns JSON with `status: ok` and 11 tables.
+~~~bash
+bash scripts/run_step03.sh
+~~~
 
-Check the live UI and database connection from another Terminal (read-only; does not add records):
+`run_step03.sh` creates `.venv`, installs `requirements.txt`, generates a local `.env` with a random Flask session key if absent, and starts the server. Set database connection variables in your local `.env` only if PostgreSQL does not use your default local credentials. **Never commit `.env` or real credentials.**
 
-```bash
+Open **http://127.0.0.1:5000/**. To start the same app on subsequent runs without reinitializing data, use `bash scripts/run_step04.sh`.
+
+**4. Optional read-only UI smoke check** (use a second Terminal while Flask runs):
+
+~~~bash
 python3 scripts/test_step04.py
-```
+~~~
 
-For additional end-to-end API verification, run the prior API tests **only if you intend to create another demo event**:
-
-```bash
-python3 scripts/test_step03.py
-```
-
-> **Important:** `scripts/run_step01.sh` drops and recreates the `eventlink` schema. **Do not rerun it** after entering data you want to keep. The existing logs and images can be organized without rerunning SQL or tests.
-
-## Step 04 — Responsive event-networking frontend
-
-The browser interface is part of **the same Flask application**, not a separate static website. It includes sign-up/sign-in, event discovery and search, event creation/management, agenda sessions, registration, ticket reservation, attendance, participant directory, connection requests, private messaging, reviews, a profile with social-link privacy, and SQL-powered reports. Only the real Flask `/api/*` endpoints produce application data. No database credentials are exposed to the browser.
-
-**Files:** [`frontend/templates/index.html`](frontend/templates/index.html) · [`frontend/static/styles.css`](frontend/static/styles.css) · [`frontend/static/app.js`](frontend/static/app.js) · [`scripts/run_step04.sh`](scripts/run_step04.sh) · [`scripts/test_step04.py`](scripts/test_step04.py).
-
-**Full walkthrough and real screenshot checklist:** [Step 04 Frontend Guide](docs/step04-frontend.md).
-
-> A ticket price is a displayed value; there is no payment-provider integration. Tickets are real PostgreSQL reservations, not processed payments. Step 05 will cover a dedicated SQL-injection demo and security tests; Step 06 will cover backup/restore.
+`scripts/test_step03.py` is an additional live API test but **creates demo users/events and modifies sample data**; run it only when that is intentional. Security checks (`bash scripts/run_step05.sh`) are nondestructive. Backup/restore (`bash scripts/run_step06.sh`) creates new local backup files and a separate verification database; it does not reset `eventlink_db`.
 
 ## Coursework coverage — Labs 01–17
 
@@ -95,97 +136,67 @@ The browser interface is part of **the same Flask application**, not a separate 
 
 **SQL query index:** [17-query catalog](docs/sql-query-catalog.md) · [SQL & transaction explanations](docs/step02-sql-business-logic.md) · [Backend and HTTP API](docs/step03-backend.md).
 
-## Real execution evidence
+## Evidence gallery
 
-The evidence is organized by topic instead of loose screenshot filenames. Run the **non-destructive, file-only organizer** once after adding this update:
+All screenshots below were captured from the locally running application, pgAdmin or real local test output. Files are organized by database topic rather than by submission order.
 
-```bash
-python3 scripts/organize_evidence.py
-python3 scripts/check_evidence.py
-```
-
-This moves existing output files to their new paths. It does **not** connect to PostgreSQL, overwrite existing destination files or fabricate results. It also copies the generated ERD to the database-design screenshots folder. Missing images are reported as not yet captured.
-
-| Evidence category | Folder | Status |
+| Topic | Screenshot evidence | Source/query/log |
 |---|---|---|
-| Database/ERD | [`01-database-design`](output/screenshots/01-database-design) | Generated ERD available; pgAdmin schema capture recommended |
-| Core SQL queries | [`02-core-queries`](output/screenshots/02-core-queries) | Capture Q03 and Q04 in pgAdmin |
-| Advanced SQL | [`03-advanced-queries`](output/screenshots/03-advanced-queries) | Capture Q12 and Q17 in pgAdmin |
-| Indexes and performance | [`03-indexes`](output/screenshots/03-indexes) | Q16 index metadata exists; before/after performance capture planned |
-| Transactions | [`04-transactions`](output/screenshots/04-transactions) | Existing 10/10 test log; screenshot if needed |
-| Flask API | [`05-backend`](output/screenshots/05-backend) | Existing 26/26 test log; actual pgAdmin verification |
-| Frontend | [`06-interface`](output/screenshots/06-interface) | Step 04 code prepared; capture real screenshots after running the app |
-| SQL Injection & security | [`07-security`](output/screenshots/07-security) | **Pending Step 05** |
-| Backup & Restore | [`08-backup-restore`](output/screenshots/08-backup-restore) | **Pending Step 06** |
-| Demo Video | [`09-demo-video`](output/screenshots/09-demo-video) | **Pending Step 07** |
+| ER model & table structure | [ER Diagram](output/screenshots/01-database-design/er-diagram.png) · [pgAdmin columns](output/screenshots/01-database-design/pgadmin-table-structure.png) | [schema.sql](database/schema.sql) |
+| Core SQL & JOINs | [INNER JOIN](output/screenshots/02-core-queries/inner-join.png) · [Aggregates](output/screenshots/02-core-queries/aggregate-functions.png) · [Reports](output/screenshots/02-core-queries/event-reports.png) | [SQL query output](output/logs/step02-query-results.txt) |
+| Advanced SQL | [Subqueries](output/screenshots/03-advanced-queries/subqueries.png) · [Window functions](output/screenshots/03-advanced-queries/window-functions.png) · [EXPLAIN plan](output/screenshots/03-advanced-queries/explain-plan.png) | [queries.sql](database/queries.sql) |
+| Indexes & performance | [Indexed EXPLAIN / ANALYZE result](output/screenshots/03-indexes/index-performance.png) | Index usage evidenced; a separate pre-index screenshot is not included |
+| Transactions | [Transaction checks](output/screenshots/04-transactions/transaction-checks.png) | [10/10 log](output/logs/step02-transaction-tests.txt) |
+| Backend | [API tests](output/screenshots/05-backend/api-test-results.png) · [Data in pgAdmin](output/screenshots/05-backend/api-data-in-pgadmin.png) | [26/26 log](output/logs/step03-backend-tests.txt) |
+| Frontend | [Events](output/screenshots/06-interface/events.png) · [Tickets](output/screenshots/06-interface/tickets.png) · [Messages](output/screenshots/06-interface/messages.png) | [7/7 smoke-test log](output/logs/step04-ui-tests.txt) |
+| Security | [Injection comparison](output/screenshots/07-security/sql-injection-test.png) · [Parameterized search](output/screenshots/07-security/parameterized-search.png) | [21/21 log](output/logs/step05-security-tests.txt) |
+| Backup / restore | [Backup created](output/screenshots/08-backup-restore/backup-created.png) · [Restore verification](output/screenshots/08-backup-restore/restore-verification.png) | [24/24 log](output/logs/step06-results.txt) |
+| Demo video | [Demo evidence folder](output/screenshots/09-demo-video/.gitkeep) | **Recording pending** |
 
-**Existing logs**, moved to `output/logs/`: `step01-schema-session.txt`, `step01-smoke-test.txt`, `step02-seed-session.txt`, `step02-transactions-session.txt`, `step02-query-results.txt`, `step02-transaction-tests.txt` and `step03-backend-tests.txt`. Actual log content is created only on the student's Mac; no generated PASS messages are shipped.
+For detailed screenshot instructions, see the [evidence guide](docs/evidence-guide.md). `python3 scripts/check_evidence.py` verifies **file existence only**; it does not independently prove the accuracy of each screenshot.
 
-**How to take each screenshot:** [Evidence & Screenshot Guide](docs/evidence-guide.md).
+## Security demonstration and limitations
 
-## Project structure
+The security exercises show access-control checks, CSRF validation, protected session settings and the difference between string-built SQL and parameterized SQL. The intentionally unsafe SQL example executes **only in a temporary table of synthetic data**, never against real user records. Read the [security explanation](docs/step05-security.md) and [test log](output/logs/step05-security-tests.txt).
 
-```text
+**Known deployment warnings from the local audit:**
+
+1. The session cookie has `Secure` disabled for local HTTP; production HTTPS should enable it.
+2. The local application database connection uses a PostgreSQL superuser; production should use a restricted role.
+3. Anonymous visibility of draft events was not tested because no draft event existed during the audit.
+
+Passing these checks **does not certify production security**.
+
+## Backup and restore
+
+PostgreSQL `pg_dump -Fc` creates a custom-format backup; `pg_restore` restores into a separate verification database. The audit compared all 11 tables, 104 constraints, 26 indexes, row counts and data checksums, and verified a CSV export/import round trip. **24/24 checks passed** without altering the original source database.
+
+See [backup and restore guide](docs/step06-backup-restore.md), [verification log](output/logs/step06-results.txt) and [backup script](scripts/run_step06.sh). Real `.dump` backups and exported CSV data stay local and are intentionally **excluded from GitHub**.
+
+## Repository structure
+
+~~~text
 eventlink/
-├── README.md
-├── .env.example
+├── backend/         Flask API, authentication and SQL-backed operations
+├── frontend/        HTML template, responsive CSS and JavaScript
+├── database/        DDL, seed data, business functions and SQL exercises
+├── docs/            ER diagrams, design and walkthrough guides
+├── scripts/         Local run scripts, test scripts and verification tools
+├── tests/           Additional code checks
+├── output/
+│   ├── logs/        Local test evidence saved as text
+│   └── screenshots/ Local pgAdmin, app and result captures
+├── .env.example     Safe environment configuration template
+├── .gitignore       Excludes private credentials and backup archives
 ├── requirements.txt
-├── database/
-│   ├── schema.sql
-│   ├── smoke_test.sql
-│   ├── seed.sql
-│   ├── queries.sql
-│   ├── transactions.sql
-│   └── transaction_tests.sql
-├── backend/
-│   └── app.py
-├── frontend/
-│   ├── templates/index.html
-│   └── static/{styles.css,app.js}
-├── scripts/
-│   ├── run_step01.sh
-│   ├── run_step02.sh
-│   ├── run_step03.sh
-│   ├── run_step04.sh
-│   ├── test_step03.py
-│   ├── test_step04.py
-│   ├── organize_evidence.py
-│   └── check_evidence.py
-├── docs/
-│   ├── er-diagram.png
-│   ├── er-diagram.mmd
-│   ├── database-design.md
-│   ├── sql-query-catalog.md
-│   ├── evidence-guide.md
-│   ├── step02-sql-business-logic.md
-│   └── step03-backend.md
-├── tests/
-└── output/
-    ├── logs/
-    └── screenshots/
-        ├── 01-database-design/
-        ├── 02-core-queries/
-        ├── 03-advanced-queries/
-        ├── 04-transactions/
-        ├── 05-backend/
-        ├── 06-interface/
-        ├── 07-security/
-        ├── 08-backup-restore/
-        └── 09-demo-video/
-```
+└── README.md
+~~~
 
-## Remaining work and final defense
+## Remaining deliverables for the AUCA defense
 
-**Step 04:** Frontend implementation prepared; local UI integration and screenshot verification pending. **Step 05:** SQL injection defense demonstration, security/authorization and concurrency tests. **Step 06:** CSV import/export plus verified backup/restore. **Step 07:** Final GitHub repository, a recorded demo video, pitch, slides, and Q&A preparation.
+- [ ] **Recorded demo video:** show the working site, account creation, event creation, registration/tickets, contacts/messages and reporting; add the recording or a working link.
+- [ ] **Presentation / pitch:** prepare a 3-minute pitch and a 3-minute live program demo.
+- [ ] **Q&A preparation:** practice explaining the ERD, 1NF–3NF, joins, transaction safety, injection prevention and backup/restore in approximately 4 minutes of questions.
+- [ ] **Oracle Academy certificate:** submit certificates confirming **at least 19 hours** of completed coursework as required by the course.
 
-The final project must be in a **separate repository from all 17 labs**. Submission additionally requires an **Oracle Academy certificate totaling at least 19 hours**. Defense format: **3-minute pitch**, project presentation, **3-minute working-program demo**, and **4-minute Q&A**.
-
-<!-- EVENTLINK_STEP06_START -->
-## Step 06 — Verified PostgreSQL Backup & Restore
-
-EventLink includes a non-destructive, repeatable backup and restore demonstration with `pg_dump -Fc`, `pg_restore`, a distinct verification database, row-count and MD5 checks across all 11 tables, and a `\copy` CSV round trip. Actual PASS logs are generated on the student's machine; backup archives are ignored by Git.
-
-**Guide:** [Step 06 — Backup & Restore](docs/step06-backup-restore.md) · **Script:** [`run_step06.sh`](scripts/run_step06.sh) · **Daily-backup example:** [`backup_daily.sh`](scripts/backup_daily.sh).
-
-**Evidence:** [`output/screenshots/08-backup-restore/`](output/screenshots/08-backup-restore/) and local log files at `output/logs/step06-results.txt`, `output/logs/step06-session.txt`. **Backups themselves must never be pushed to a public repository.**
-<!-- EVENTLINK_STEP06_END -->
+**Submission:** This repository is separate from the Database Systems labs. Demo and defense assets are not marked complete until they actually exist.
