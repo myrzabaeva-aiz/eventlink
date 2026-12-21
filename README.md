@@ -194,6 +194,10 @@ eventlink/
 
 ## Oracle MyLearn learning progress (21 December 2026)
 
+![Oracle MyLearn dashboard showing 20 learning hours and 30 courses](docs/oracle-certification/oracle-mylearn-dashboard-20-hours-2026-12-21.webp)
+
+**[View original MyLearn screenshot](docs/oracle-certification/oracle-mylearn-dashboard-20-hours-2026-12-21.webp)** — submitted as dashboard evidence, not as a separate official course-completion certificate.
+
 The student's Oracle MyLearn dashboard shows **20 hours of learning activity across 30 courses**. This has been observed on the MyLearn dashboard but **is not itself a course-completion certificate**. The dashboard screenshot and any official course completion certificates/progress report should be submitted as separate evidence; individual completions and their eligible hours still need confirmation against the course requirement.
 
 **Status:** learning hours displayed; official documentation for the required **19 hours of completed courses** still to be verified.
