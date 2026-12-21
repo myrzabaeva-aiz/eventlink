@@ -192,6 +192,12 @@ eventlink/
 └── README.md
 ~~~
 
+## Oracle MyLearn learning progress (21 December 2026)
+
+The student's Oracle MyLearn dashboard shows **20 hours of learning activity across 30 courses**. This has been observed on the MyLearn dashboard but **is not itself a course-completion certificate**. The dashboard screenshot and any official course completion certificates/progress report should be submitted as separate evidence; individual completions and their eligible hours still need confirmation against the course requirement.
+
+**Status:** learning hours displayed; official documentation for the required **19 hours of completed courses** still to be verified.
+
 ## Remaining deliverables for the AUCA defense
 
 - [ ] **Recorded demo video:** show the working site, account creation, event creation, registration/tickets, contacts/messages and reporting; add the recording or a working link.
