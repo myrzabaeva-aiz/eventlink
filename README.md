@@ -121,7 +121,7 @@ python3 scripts/test_step04.py
 | Lab | Database Systems topic | Evidence in EventLink |
 |---|---|---|
 | 01 | Relational database concepts | [ER model and design notes](docs/database-design.md) |
-| 02 | PostgreSQL and pgAdmin setup | Local PostgreSQL 18 + [run instructions](#run-the-project-locally) |
+| 02 | PostgreSQL and pgAdmin setup | Local PostgreSQL 18 + [run instructions](#run-locally) |
 | 03 | `psql` command-line usage | [`run_step01.sh`](scripts/run_step01.sh), [`run_step02.sh`](scripts/run_step02.sh) |
 | 04 | First SQL queries | [`queries.sql`](database/queries.sql): `SELECT`, `WHERE`, `ORDER BY` |
 | 05 | Creating databases | [`run_step01.sh`](scripts/run_step01.sh) creates `eventlink_db` if needed |
@@ -192,6 +192,7 @@ eventlink/
 ├── .env.example     Safe environment configuration template
 ├── .gitignore       Excludes private credentials and backup archives
 ├── requirements.txt
+├── EventLink_Final_Demo.mp4  Final project demonstration
 └── README.md
 ~~~
 
