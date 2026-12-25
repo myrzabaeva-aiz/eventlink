@@ -15,7 +15,7 @@ The organizer moves legacy screenshots and logs into their categorized folders, 
 
 **Do not rerun `scripts/run_step01.sh` just to get screenshots**: Step 01 drops the `eventlink` schema and deletes its data.
 
-## Images to capture now (Steps 01–03)
+## Evidence reference (Steps 01–03)
 
 | Folder | Filename | Real evidence | How |
 |---|---|---|---|
@@ -95,6 +95,9 @@ Expected 10 messages if the prior Step 02 run completed successfully. The file s
 
 ```bash
 cat output/logs/step03-backend-tests.txt
+step04-ui-tests.txt
+step05-security-tests.txt
+step06-results.txt
 ```
 
 Do **not** rerun the API test just to get the screenshot: it creates additional demonstration accounts and events. Use the existing log.
@@ -116,13 +119,13 @@ GROUP BY e.event_id, e.title, e.event_status, u.full_name
 ORDER BY e.event_id DESC LIMIT 5;
 ```
 
-## Later evidence (not implemented yet)
+## Additional evidence (Steps 04–07)
 
-- `03-indexes/` — planned before/after `EXPLAIN ANALYZE` evidence for indexing (not yet measured); `pg_indexes` metadata is already in Q16.
-- `06-interface/` — screenshots of login, event feed, organizer page, ticket booking, contacts and messages after Step 04 frontend is connected to the live Flask API.
-- `07-security/` — parameterized query tests and an isolated SQL-injection demonstration after Step 05. Never run unsafe SQL against the working demo database.
-- `08-backup-restore/` — genuine `pg_dump`, `pg_restore` and row-count comparison after Step 06. Restore to a **separate test database**.
-- `09-demo-video/` — cover/thumbnail for the final demo video. The video itself may be linked from the README when actually recorded.
+- `03-indexes/` — [indexed query plan](../output/screenshots/03-indexes/index-performance.png); a separate pre-index capture is not included. `pg_indexes` metadata is in Q16.
+- `06-interface/` — screenshots of login, event feed, organizer page, ticket booking, contacts and messages from the Flask frontend.
+- `07-security/` — parameterized query tests and an isolated SQL-injection demonstration. Never run unsafe SQL against the working demo database.
+- `08-backup-restore/` — `pg_dump`, `pg_restore` and verification evidence. Restore to a **separate test database**.
+- [Final demonstration video](../EventLink_Final_Demo.mp4) — the published MP4 is located in the repository root and linked from the README.
 
 ## Working file paths
 
@@ -138,7 +141,7 @@ step02-transaction-tests.txt
 step03-backend-tests.txt
 ```
 
-New executions of Steps 01–03 write to these paths because their scripts have been updated. **Do not rerun Step 01 to create new logs**; the migration script relocates the old logs without touching PostgreSQL.
+The project stores local test evidence in these paths. **Do not rerun Step 01 to create new logs**; the migration script relocates the old logs without touching PostgreSQL.
 
 You can inspect what exists with:
 
