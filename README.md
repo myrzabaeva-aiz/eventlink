@@ -21,6 +21,10 @@ EventLink is a full-stack event networking application where organizers create e
 
 *The frontend smoke checks validate page/assets, database connectivity, and access protection; they are not a substitute for manually demonstrating every user journey during the defense. These results are records of local runs, not continuously running CI.*
 
+## Watch Demo Video
+
+[▶ Watch EventLink Final Demo Video](EventLink_Final_Demo.mp4) — final demonstration of the EventLink Database Systems project.
+
 ## Application preview
 
 | Event discovery | Organizer reports |
