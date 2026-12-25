@@ -6,7 +6,7 @@
 
 EventLink is a full-stack event networking application where organizers create events and schedules, participants register and reserve tickets, and attendees connect through profiles, contact requests and messages. PostgreSQL stores the real application data and enforces relational constraints and transactional business rules.
 
-> **Project status (December 2026):** Database, SQL/transactions, Flask API, web frontend, security checks, and backup/restore were implemented and tested locally. The separate GitHub repository and evidence are available. A final recorded demo, presentation/defense, and the required Oracle Academy certificate are still pending.
+> **Project status (December 2026):** Database, SQL/transactions, Flask API, web frontend, security checks, and backup/restore were implemented and tested locally. The separate GitHub repository and evidence are available.
 
 ## At a glance
 
@@ -151,7 +151,6 @@ All screenshots below were captured from the locally running application, pgAdmi
 | Frontend | [Events](output/screenshots/06-interface/events.png) · [Tickets](output/screenshots/06-interface/tickets.png) · [Messages](output/screenshots/06-interface/messages.png) | [7/7 smoke-test log](output/logs/step04-ui-tests.txt) |
 | Security | [Injection comparison](output/screenshots/07-security/sql-injection-test.png) · [Parameterized search](output/screenshots/07-security/parameterized-search.png) | [21/21 log](output/logs/step05-security-tests.txt) |
 | Backup / restore | [Backup created](output/screenshots/08-backup-restore/backup-created.png) · [Restore verification](output/screenshots/08-backup-restore/restore-verification.png) | [24/24 log](output/logs/step06-results.txt) |
-| Demo video | [Demo evidence folder](output/screenshots/09-demo-video/.gitkeep) | **Recording pending** |
 
 For detailed screenshot instructions, see the [evidence guide](docs/evidence-guide.md). `python3 scripts/check_evidence.py` verifies **file existence only**; it does not independently prove the accuracy of each screenshot.
 
@@ -198,15 +197,5 @@ eventlink/
 
 **[View original MyLearn screenshot](docs/oracle-certification/oracle-mylearn-dashboard-20-hours-2026-12-21.webp)** — submitted as dashboard evidence, not as a separate official course-completion certificate.
 
-The student's Oracle MyLearn dashboard shows **20 hours of learning activity across 30 courses**. This has been observed on the MyLearn dashboard but **is not itself a course-completion certificate**. The dashboard screenshot and any official course completion certificates/progress report should be submitted as separate evidence; individual completions and their eligible hours still need confirmation against the course requirement.
+The student's Oracle MyLearn dashboard shows **20 hours of learning activity across 30 courses**. This has been observed on the MyLearn dashboard but **is not itself a course-completion certificate**. The image documents dashboard learning activity; it does not by itself establish completed-course certification.
 
-**Status:** learning hours displayed; official documentation for the required **19 hours of completed courses** still to be verified.
-
-## Remaining deliverables for the AUCA defense
-
-- [ ] **Recorded demo video:** show the working site, account creation, event creation, registration/tickets, contacts/messages and reporting; add the recording or a working link.
-- [ ] **Presentation / pitch:** prepare a 3-minute pitch and a 3-minute live program demo.
-- [ ] **Q&A preparation:** practice explaining the ERD, 1NF–3NF, joins, transaction safety, injection prevention and backup/restore in approximately 4 minutes of questions.
-- [ ] **Oracle Academy certificate:** submit certificates confirming **at least 19 hours** of completed coursework as required by the course.
-
-**Submission:** This repository is separate from the Database Systems labs. Demo and defense assets are not marked complete until they actually exist.
